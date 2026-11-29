@@ -207,6 +207,9 @@ function numbering(nums: Ctx['nums']): string {
 export function buildDocx(doc: OfficeDoc, language: string): Uint8Array {
   const ctx: Ctx = { rels: [], nums: [], usedNotes: new Set(), notes: new Set(doc.footnotes.keys()) };
   const body = blocks(doc.blocks, ctx, { quote: false, depth: -1 });
+  // Every part has its own relationships: links in footnotes are listed in footnotes.xml.rels.
+  const bodyLinks = ctx.rels;
+  ctx.rels = [];
 
   const notes = [...doc.footnotes]
     .filter(([id]) => ctx.usedNotes.has(id))
@@ -217,6 +220,7 @@ export function buildDocx(doc: OfficeDoc, language: string): Uint8Array {
       return `<w:footnote w:id="${id}">${inner}</w:footnote>`;
     })
     .join('');
+  const noteLinks = ctx.rels;
 
   const document =
     `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document ${W_NS}><w:body>${body}` +
@@ -237,15 +241,18 @@ export function buildDocx(doc: OfficeDoc, language: string): Uint8Array {
     '<w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat>' +
     '</w:settings>';
 
+  const linkRels = (links: string[]) =>
+    links
+      .map((href, i) => `<Relationship Id="rIdLink${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${xml(href)}" TargetMode="External"/>`)
+      .join('');
+
   const docRels =
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
     '<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
     '<Relationship Id="rIdNumbering" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>' +
     '<Relationship Id="rIdFootnotes" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes" Target="footnotes.xml"/>' +
     '<Relationship Id="rIdSettings" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>' +
-    ctx.rels
-      .map((href, i) => `<Relationship Id="rIdLink${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${xml(href)}" TargetMode="External"/>`)
-      .join('') +
+    linkRels(bodyLinks) +
     '</Relationships>';
 
   const now = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
@@ -281,6 +288,12 @@ export function buildDocx(doc: OfficeDoc, language: string): Uint8Array {
     'word/settings.xml': settings,
     'word/_rels/document.xml.rels': docRels,
   };
+  if (noteLinks.length) {
+    files['word/_rels/footnotes.xml.rels'] =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      linkRels(noteLinks) +
+      '</Relationships>';
+  }
   const zipped: Record<string, Uint8Array> = {};
   for (const [name, content] of Object.entries(files)) zipped[name] = strToU8(content);
   return zipSync(zipped, { level: 6 });
