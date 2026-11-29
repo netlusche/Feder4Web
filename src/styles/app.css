@@ -259,8 +259,37 @@ svg .f, svg circle[r="1.3"] { fill: currentColor; stroke: none; }
 .view-switch button:hover { color: var(--fg); }
 .view-switch button[aria-pressed="true"] { background: var(--bg); color: var(--fg); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
 .shell[data-can-split="false"] .view-switch [data-view="split"] { display: none; }
+
+/* Focus and Hemingway toggles (as in Feder4Mac). They stay visible in focus mode. */
+.mode-switch {
+  display: inline-flex;
+  flex: none;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 9px;
+  background: var(--hover);
+}
+.mode-switch button {
+  display: inline-grid;
+  place-items: center;
+  width: calc(var(--btn) - 2px);
+  height: calc(var(--btn) - 4px);
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.mode-switch button svg { width: 18px; height: 18px; }
+.mode-switch button:hover { color: var(--fg); }
+.mode-switch button[aria-pressed="true"] { background: var(--bg); color: var(--accent-text); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
 .shell[data-focus="true"] .view-switch { display: none; }
 
+/* Very narrow: the modes stay reachable in the menu, the title keeps some room. */
+@container topbar (max-width: 330px) {
+  .mode-switch { display: none; }
+}
 @container topbar (max-width: 620px) {
   .view-switch button span { display: none; }
   .view-switch button { padding: 0 8px; }
@@ -387,19 +416,6 @@ svg .f, svg circle[r="1.3"] { fill: currentColor; stroke: none; }
 .shell[data-focus="true"] .format-bar,
 .shell[data-view="preview"] .format-bar { display: none; }
 
-.badges { display: flex; gap: 6px; flex: none; }
-.badge {
-  padding: 3px 10px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.badge::after { content: " ×"; opacity: .7; }
-
 .stats {
   margin-left: auto;
   display: flex;
@@ -517,8 +533,6 @@ svg .f, svg circle[r="1.3"] { fill: currentColor; stroke: none; }
 .dialog-body p { margin: 0 0 .8em; }
 .dialog footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 10px 16px 16px; }
 .dialog a { color: var(--accent-text); }
-.dialog .welcome { padding: 0; max-width: none; font-size: 15px; }
-.dialog .welcome h2 { font-size: 1.15em; margin: 1.3em 0 .5em; padding: 0; border: 0; }
 .muted { color: var(--muted); font-size: 13px; }
 
 .btn {

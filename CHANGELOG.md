@@ -1,5 +1,10 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Knöpfe für Fokus- und Hemingway-Modus oben rechts, wie in Feder4Mac (ersetzen die Abzeichen unten)
+- Einführung als Dokument in der Bibliothek statt als Dialog, wie in Feder und Feder4Mac
+
 ## 1.0.0 – 2026-11-29
 
 Erste Version von Feder4Web, der Progressive Web App zu Feder (Linux) und Feder4Mac.

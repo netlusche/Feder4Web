@@ -72,6 +72,8 @@ When space runs out, groups move behind the **+** button. Lists and quotes apply
 ### 🎯 Focus mode
 Only the sentence you are writing stays bright. The line stays centred, like on a typewriter. Preview, library and formatting bar step back.
 
+Both modes have their own toggle at the top right (⌖ focus, ✎ Hemingway), as in Feder4Mac.
+
 ### 🚫 Hemingway mode
 Deleting, cutting, overwriting a selection, moving text by drag and drop and undo are disabled, with a friendly hint. Write first, edit later. Formatting still works.
 
@@ -87,6 +89,9 @@ In Chrome and Edge an opened file stays linked to its text: **Save as Markdown F
 
 ### 🌍 Two languages
 English and German, following the system language, switchable in the menu. The switch takes effect at once, without reloading.
+
+### 👋 Introduction
+On first start Feder4Web opens the introduction as a text in the library, like Feder and Feder4Mac. **⋯ → Show Introduction** brings it back at any time; if you edited or deleted it, you get a fresh copy.
 
 ### 📲 Progressive Web App
 - Installable on iPhone, iPad, Mac (Safari and Chrome), Linux and Windows (Chrome, Edge)

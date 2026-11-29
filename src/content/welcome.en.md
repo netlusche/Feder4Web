@@ -12,7 +12,7 @@ Everything you write is saved automatically in the **library** on this device. T
 
 > **Hemingway mode** ({mod}⇧H): Deleting is disabled. Write first, edit later.
 
-You can also find both in the menu at the top right.
+You can also switch both with the two buttons at the top right.
 
 ## Handy shortcuts
 

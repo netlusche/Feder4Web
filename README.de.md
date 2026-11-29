@@ -72,6 +72,8 @@ Wird es eng, wandern Gruppen hinter den Knopf **+**. Listen und Zitate gelten f�
 ### 🎯 Fokus-Modus
 Nur der Satz, an dem du gerade schreibst, bleibt hell. Die Zeile bleibt mittig wie bei einer Schreibmaschine. Vorschau, Bibliothek und Formatierungsleiste treten zurück.
 
+Beide Modi schaltest du mit den zwei Knöpfen oben rechts ein und aus (⌖ Fokus, ✎ Hemingway), wie in Feder4Mac.
+
 ### 🚫 Hemingway-Modus
 Löschen, Ausschneiden, Überschreiben einer Auswahl, Verschieben per Drag & Drop und Widerrufen sind gesperrt, mit einem freundlichen Hinweis. Erst schreiben, später redigieren. Formatieren funktioniert weiterhin.
 
@@ -87,6 +89,9 @@ In Chrome und Edge bleibt eine geöffnete Datei mit dem Text verknüpft: **Als M
 
 ### 🌍 Zwei Sprachen
 Deutsch und Englisch, nach Systemsprache, umschaltbar im Menü. Der Wechsel greift sofort, ohne Neuladen.
+
+### 👋 Einführung
+Beim ersten Start öffnet Feder4Web die Einführung als Text in der Bibliothek, wie Feder und Feder4Mac. Über **⋯ → Einführung anzeigen** kommt sie jederzeit wieder; hast du sie bearbeitet oder gelöscht, gibt es eine frische Kopie.
 
 ### 📲 Progressive Web App
 - Installierbar auf iPhone, iPad, Mac (Safari und Chrome), Linux und Windows (Chrome, Edge)

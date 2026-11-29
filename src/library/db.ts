@@ -12,6 +12,8 @@ export interface Doc {
   /** Chromium only: the linked file (File System Access API). */
   handle?: FileSystemFileHandle;
   fileName?: string;
+  /** The introduction (as in Feder: a document with the welcome text). */
+  welcome?: boolean;
 }
 
 const DB_NAME = 'feder4web';

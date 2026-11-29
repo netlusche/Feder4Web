@@ -34,7 +34,8 @@ const docList = $('doc-list');
 const titleEl = $('doc-title');
 const saveState = $('save-state');
 const statsEl = $<HTMLButtonElement>('stats');
-const badges = $('badges');
+const focusBtn = $<HTMLButtonElement>('focus-btn');
+const hemingwayBtn = $<HTMLButtonElement>('hemingway-btn');
 const formatBar = $('format-bar');
 const menu = $('menu');
 const formatMore = $('format-more');
@@ -229,30 +230,28 @@ function setFocus(on: boolean): void {
   settings.set('focus', on);
   editor.setFocusMode(on);
   layout.setFocusMode(on);
-  renderBadges();
+  renderModeButtons();
   if (on) view.focus();
 }
 
 function setHemingway(on: boolean): void {
   settings.set('hemingway', on);
   editor.setHemingway(on);
-  renderBadges();
+  renderModeButtons();
 }
 
-function renderBadges(): void {
-  badges.replaceChildren();
-  const add = (label: string, off: () => void) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'badge';
-    b.textContent = label;
-    b.title = b.ariaLabel = t('badge.off', label);
-    b.addEventListener('click', off);
-    badges.append(b);
+/** The two toggles at the top right, as in Feder4Mac. */
+function renderModeButtons(): void {
+  const set = (b: HTMLButtonElement, on: boolean, label: string, key: string) => {
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', label);
+    b.title = `${label} (${shortcutLabel(key)})`;
   };
-  if (settings.get('focus')) add(t('focus.badge'), () => setFocus(false));
-  if (settings.get('hemingway')) add(t('hemingway.badge'), () => setHemingway(false));
+  set(focusBtn, settings.get('focus'), t('menu.focus'), 'Mod-d');
+  set(hemingwayBtn, settings.get('hemingway'), t('menu.hemingway'), 'Mod-Shift-h');
 }
+focusBtn.addEventListener('click', () => setFocus(!settings.get('focus')));
+hemingwayBtn.addEventListener('click', () => setHemingway(!settings.get('hemingway')));
 
 /* ================= Formatting bar ================= */
 
@@ -664,18 +663,30 @@ function showInstall(): void {
   openDialog(t('install.title'), installSection(), [{ label: t('dialog.close') }]);
 }
 
-function showWelcome(): void {
-  const body = document.createElement('article');
-  body.className = 'preview welcome';
-  const source = (lang() === 'de' ? welcomeDe : welcomeEn).replace(/\{mod\}([⇧⌥]*)(\w)/g, (_m, mods: string, key: string) =>
+/** The introduction text in the app language, shortcuts written for this device. */
+function welcomeText(): string {
+  return (lang() === 'de' ? welcomeDe : welcomeEn).replace(/\{mod\}([⇧⌥]*)(\w)/g, (_m, mods: string, key: string) =>
     shortcutLabel(`Mod${mods.includes('⌥') ? '-Alt' : ''}${mods.includes('⇧') ? '-Shift' : ''}-${key.toLowerCase()}`),
   );
-  body.innerHTML = renderMarkdown(source);
-  body.querySelector('h1')?.remove(); // the dialog has its own title
-  const actions = [{ label: t('welcome.start'), primary: true, run: () => view.focus() }];
-  if (installPlatform() !== 'installed') actions.unshift({ label: t('welcome.install'), primary: false, run: () => showInstall() });
-  openDialog(t('welcome.title'), body, actions, true);
+}
+
+/**
+ * As in Feder: the introduction is a document. An unchanged introduction in the library is
+ * opened again; if it was edited or deleted, a fresh copy is created.
+ */
+async function showWelcome(): Promise<void> {
   settings.set('welcomed', true);
+  const text = welcomeText();
+  const existing = docs.find((d) => d.welcome && (d === current ? view.state.doc.toString() : d.content) === text);
+  if (existing) {
+    await switchTo(existing);
+    return;
+  }
+  const doc = newDoc(text);
+  doc.welcome = true;
+  docs.unshift(doc);
+  await db.put(doc).catch(() => undefined);
+  await switchTo(doc);
 }
 
 function showAbout(): void {
@@ -718,7 +729,7 @@ menuBtn.addEventListener('click', () => {
   ];
   if (!isStandalone()) entries.push({ type: 'item', label: t('menu.install'), run: showInstall });
   entries.push(
-    { type: 'item', label: t('menu.welcome'), run: showWelcome },
+    { type: 'item', label: t('menu.welcome'), run: () => void showWelcome() },
     { type: 'item', label: t('menu.about'), run: showAbout },
   );
   openMenu(menu, menuBtn, entries);
@@ -771,7 +782,7 @@ window.addEventListener('keydown', (e) => {
 onLanguageChange(() => {
   editor.setPhrases(editorPhrases(), t('editor.placeholder'));
   renderFormatBar();
-  renderBadges();
+  renderModeButtons();
   renderStats();
   renderLibrary();
   renderPreview();
@@ -797,19 +808,19 @@ window.addEventListener('pagehide', () => void flush());
 
 async function start(): Promise<void> {
   renderFormatBar();
-  renderBadges();
+  renderModeButtons();
   try {
     docs = await db.all();
   } catch {
     docs = [];
   }
   const wanted = docs.find((d) => d.id === settings.get('currentDoc')) ?? docs[0];
-  if (wanted) await switchTo(wanted);
+  if (!settings.get('welcomed')) await showWelcome(); // first start: open the introduction
+  else if (wanted) await switchTo(wanted);
   else await createDoc();
   if (settings.get('focus')) setFocus(true);
   if (settings.get('hemingway')) setHemingway(true);
   layout.update();
-  if (!settings.get('welcomed')) showWelcome();
   document.body.classList.add('ready');
 }
 

@@ -47,6 +47,14 @@
             <h1 id="doc-title">Feder4Web</h1>
             <span class="save-state" id="save-state" aria-live="polite"></span>
           </div>
+          <div class="mode-switch" id="mode-switch" role="group" data-i18n-label="mode.label">
+            <button type="button" id="focus-btn" aria-pressed="false">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="M10 2v4.5M10 13.5V18M2 10h4.5M13.5 10H18"/></svg>
+            </button>
+            <button type="button" id="hemingway-btn" aria-pressed="false">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16.5h12M5 13.5 13.5 5a1.4 1.4 0 0 1 2 2L7 15.5l-2.6.6z"/></svg>
+            </button>
+          </div>
           <div class="view-switch" id="view-switch" role="group" data-i18n-label="view.label">
             <button type="button" data-view="editor" data-i18n-label="view.editor">
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h7l3 3V16a.5.5 0 0 1-.5.5h-9.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5zM7 9h6M7 12h6"/></svg>
@@ -80,7 +88,6 @@
 
         <footer class="bottombar" id="bottombar">
           <div class="format-bar" id="format-bar" role="toolbar" data-i18n-label="format.toolbar"></div>
-          <div class="badges" id="badges"></div>
           <button class="stats" id="stats" type="button" data-i18n-label="stats.toggle"></button>
         </footer>
       </div>

@@ -12,7 +12,7 @@ Alles, was du schreibst, speichert Feder4Web automatisch in der **Bibliothek** a
 
 > **Hemingway-Modus** ({mod}⇧H): Löschen ist gesperrt. Erst schreiben, später redigieren.
 
-Beide findest du auch im Menü oben rechts.
+Beide schaltest du auch mit den zwei Knöpfen oben rechts ein und aus.
 
 ## Praktische Kürzel
 

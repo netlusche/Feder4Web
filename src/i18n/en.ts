@@ -89,9 +89,7 @@ export const en: Messages = {
   'stats.chars': (n: number, f: string) => (n === 1 ? '1 character' : `${f} characters`),
   'stats.minutes': (n: number) => (n <= 1 ? '1 min read' : `${n} min read`),
 
-  'focus.badge': 'Focus',
-  'hemingway.badge': 'Hemingway',
-  'badge.off': (name: string) => `Turn off ${name}`,
+  'mode.label': 'Writing modes',
   'hemingway.blocked': 'Hemingway mode: deleting is disabled. Write first, edit later.',
 
   'export.title': 'Export',
@@ -121,10 +119,6 @@ export const en: Messages = {
   'install.done': 'Feder4Web is already running as an installed app.',
   'install.button': 'Install',
   'install.data': 'Your texts stay on this device, in this browser’s library.',
-
-  'welcome.title': 'Welcome to Feder4Web',
-  'welcome.start': 'Start writing',
-  'welcome.install': 'Install as App',
 
   'about.text': (v: string) => `Feder4Web ${v}. Calm writing in Markdown, as a Progressive Web App. Sibling of Feder (Linux) and Feder4Mac. No telemetry, your texts stay on this device. MIT License.`,
 

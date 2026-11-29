@@ -88,9 +88,7 @@ export const de = {
   'stats.chars': (n: number, f: string) => (n === 1 ? '1 Zeichen' : `${f} Zeichen`),
   'stats.minutes': (n: number) => (n <= 1 ? '1 Min. Lesezeit' : `${n} Min. Lesezeit`),
 
-  'focus.badge': 'Fokus',
-  'hemingway.badge': 'Hemingway',
-  'badge.off': (name: string) => `${name} ausschalten`,
+  'mode.label': 'Schreibmodi',
   'hemingway.blocked': 'Hemingway-Modus: Löschen ist gesperrt. Erst schreiben, später redigieren.',
 
   'export.title': 'Exportieren',
@@ -120,10 +118,6 @@ export const de = {
   'install.done': 'Feder4Web läuft bereits als installierte App.',
   'install.button': 'Installieren',
   'install.data': 'Deine Texte bleiben dabei auf diesem Gerät, in der Bibliothek dieses Browsers.',
-
-  'welcome.title': 'Willkommen bei Feder4Web',
-  'welcome.start': 'Los geht’s',
-  'welcome.install': 'Als App installieren',
 
   'about.text': (v: string) => `Feder4Web ${v}. Ruhig schreiben in Markdown, als Progressive Web App. Geschwister von Feder (Linux) und Feder4Mac. Ohne Telemetrie, deine Texte bleiben auf diesem Gerät. MIT-Lizenz.`,
 
