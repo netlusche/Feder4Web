@@ -15,7 +15,7 @@ import { renderMarkdown } from './preview/render';
 import { ScrollSync } from './preview/scrollsync';
 import { db, newDoc, docTitle, requestPersistence, type Doc } from './library/db';
 import { openFile, readDroppedFile, saveToFile, fileNameFor } from './library/files';
-import { exportHtml, exportPdf, exportMarkdown } from './export/export';
+import { exportHtml, exportPdf, exportMarkdown, exportDocx, exportOdt } from './export/export';
 import { registerServiceWorker } from './pwa/register';
 import { installPlatform, canPrompt, promptInstall } from './pwa/install';
 import { toast, openDialog, openMenu, closeMenu, enableMenuKeys, type MenuEntry } from './ui/ui';
@@ -604,6 +604,18 @@ function showExport(): void {
   body.append(intro);
   const options = [
     { label: t('export.pdf'), desc: t('export.pdfDesc'), run: () => exportPdf(view.state.doc.toString(), name) },
+    {
+      label: t('export.docx'), desc: t('export.docxDesc'), run: () => {
+        exportDocx(view.state.doc.toString(), name, fileNameFor(name, 'docx'));
+        toast(t('export.done', fileNameFor(name, 'docx')));
+      },
+    },
+    {
+      label: t('export.odt'), desc: t('export.odtDesc'), run: () => {
+        exportOdt(view.state.doc.toString(), name, fileNameFor(name, 'odt'));
+        toast(t('export.done', fileNameFor(name, 'odt')));
+      },
+    },
     {
       label: t('export.html'), desc: t('export.htmlDesc'), run: () => {
         exportHtml(view.state.doc.toString(), name, fileNameFor(name, 'html'));

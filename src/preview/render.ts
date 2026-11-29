@@ -26,6 +26,10 @@ md.core.ruler.push('source_lines', (state) => {
 
 const REMOTE = /^(https?:)?\/\//i;
 
+/**
+ * Runs inside DOMPurify's inert document, before anything reaches the page: images are
+ * replaced by their alt text here, so the browser never starts loading them.
+ */
 DOMPurify.addHook('afterSanitizeAttributes', (node) => {
   if (node.tagName === 'A') {
     const href = node.getAttribute('href') ?? '';
@@ -34,29 +38,26 @@ DOMPurify.addHook('afterSanitizeAttributes', (node) => {
       node.setAttribute('rel', 'noopener noreferrer');
     }
   }
-});
-
-function replaceImages(root: HTMLElement): void {
-  root.querySelectorAll('img').forEach((img) => {
-    const src = img.getAttribute('src') ?? '';
+  if (node.tagName === 'IMG') {
+    const src = node.getAttribute('src') ?? '';
     if (src.startsWith('data:image/')) return;
-    const alt = img.getAttribute('alt') ?? '';
-    const span = document.createElement('span');
+    const alt = node.getAttribute('alt') ?? '';
+    const span = node.ownerDocument.createElement('span');
     span.className = 'image-placeholder';
     span.textContent = REMOTE.test(src) ? t('preview.remoteImage', alt) : t('preview.localImage', alt);
-    img.replaceWith(span);
-  });
-}
+    node.replaceWith(span);
+  }
+});
 
 export function renderMarkdown(text: string): string {
   const raw = md.render(text);
   const fragment = DOMPurify.sanitize(raw, {
     RETURN_DOM_FRAGMENT: true,
     ADD_ATTR: ['target'],
-    FORBID_TAGS: ['style', 'form', 'iframe', 'object', 'embed'],
+    FORBID_TAGS: ['style', 'form', 'iframe', 'object', 'embed', 'picture', 'source', 'video', 'audio'],
+    FORBID_ATTR: ['srcset', 'background', 'poster'],
   }) as DocumentFragment;
   const wrapper = document.createElement('div');
   wrapper.append(fragment);
-  replaceImages(wrapper);
   return wrapper.innerHTML;
 }

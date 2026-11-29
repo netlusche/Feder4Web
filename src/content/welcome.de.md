@@ -1,6 +1,6 @@
 # Willkommen bei Feder4Web
 
-Feder4Web ist ein ruhiger Ort zum Schreiben, als **Progressive Web App**. Du schreibst **Markdown**, daneben siehst du sofort, wie es aussieht. Fertige Texte exportierst du als *PDF*, *HTML* oder *Markdown*.
+Feder4Web ist ein ruhiger Ort zum Schreiben, als **Progressive Web App**. Du schreibst **Markdown**, daneben siehst du sofort, wie es aussieht. Fertige Texte exportierst du als *PDF*, *Word*, *OpenDocument*, *HTML* oder *Markdown*.
 
 ## Deine Texte bleiben bei dir
 

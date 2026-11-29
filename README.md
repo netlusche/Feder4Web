@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Calm writing in Markdown, as a Progressive Web App.</b><br>
-  Live preview, focus mode, Hemingway mode and export to PDF, HTML and Markdown.<br>
+  Live preview, focus mode, Hemingway mode and export to PDF, Word, OpenDocument, HTML and Markdown.<br>
   Installable on iPhone, iPad, Mac, Linux and Windows. Works completely offline.
 </p>
 
@@ -84,6 +84,7 @@ In Chrome and Edge an opened file stays linked to its text: **Save as Markdown F
 
 ### 📤 Export
 - **PDF:** A4 with 20 mm margins, looks like the preview, via the print dialog (“Save as PDF”)
+- **Word (.docx)** and **OpenDocument (.odt):** created right in the app, without pandoc and without internet, with real paragraph styles (headings, quote, code), lists, tables, links and real footnotes. A4 with 20 mm margins.
 - **HTML:** standalone page with embedded style
 - **Markdown:** your original as `.md`
 
@@ -227,7 +228,7 @@ src/app/                   layout tiers, settings, platform detection
 src/editor/                CodeMirror setup, formatting, focus, Hemingway, statistics
 src/preview/               Markdown rendering, scroll sync
 src/library/               IndexedDB library, opening and saving files
-src/export/                PDF, HTML, Markdown
+src/export/                PDF, Word, OpenDocument, HTML, Markdown
 src/pwa/                   service worker registration, update toast, install hint
 src/i18n/                  English and German
 src/styles/                app, preview, print
@@ -236,10 +237,20 @@ design/, tools/            icon sources and icon script
 
 ## Known limitations
 
-- **Word and OpenDocument** are missing: Feder and Feder4Mac use pandoc for them, which does not run in a browser. Export as HTML or Markdown and open the file in Word or LibreOffice.
-- **Images with a relative path** (`![](image.png)`) cannot be shown, because a web app has no access to the file's folder. The preview shows the alt text.
-- **Writing back to a file** only works in Chrome and Edge. Safari and iOS download a copy.
-- The library is **per browser and device**; there is no sync.
+**Export**
+- **Word and OpenDocument without pandoc:** Feder4Web writes the files itself, leaner than pandoc in Feder and Feder4Mac. Code blocks have no syntax colours, HTML inside Markdown is left out, there are no formulas. Feder4Web does not insert a table of contents; thanks to real heading styles, Word or LibreOffice can add one in a click. Fonts: Calibri and Consolas (LibreOffice substitutes metric-compatible fonts if needed).
+- **Images:** images with a relative path (`![](image.png)`) and images from the internet appear only as their alt text in the preview, PDF, Word and OpenDocument. A web app has no access to the file's folder, and Feder4Web deliberately does not load images from the internet. Embedded `data:` images are shown in the preview.
+- **PDF** is made through the browser's print dialog. Turn off the browser's headers and footers (date, address) there under “More settings”.
+- **iPhone and iPad:** exported files open via the share sheet or go to the Files app, not to a downloads folder.
+
+**Files and data**
+- **Writing back to an opened file** only works in Chrome and Edge. Safari and iOS download a copy.
+- The library is **per browser and device**; there is no sync. Two Feder4Web copies on the same domain share one library.
+- Safari deletes the data of non-installed web apps after about **7 days without a visit**. Installed apps are exempt.
+
+**Using it**
+- In a browser tab some shortcuts are taken by the browser (e.g. ⌘1–3, ⇧⌘N, ⇧⌘T in Chrome). In the installed app they are free.
+- **Firefox** cannot install web apps on the desktop; there Feder4Web runs as a normal tab, offline too.
 
 ## Checklist
 

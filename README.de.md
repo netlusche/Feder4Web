@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Ruhig schreiben in Markdown, als Progressive Web App.</b><br>
-  Live-Vorschau, Fokus-Modus, Hemingway-Modus und Export nach PDF, HTML und Markdown.<br>
+  Live-Vorschau, Fokus-Modus, Hemingway-Modus und Export nach PDF, Word, OpenDocument, HTML und Markdown.<br>
   Installierbar auf iPhone, iPad, Mac, Linux und Windows. Funktioniert vollständig offline.
 </p>
 
@@ -84,6 +84,7 @@ In Chrome und Edge bleibt eine geöffnete Datei mit dem Text verknüpft: **Als M
 
 ### 📤 Export
 - **PDF:** A4 mit 20 mm Rand, gesetzt wie die Vorschau, über den Druckdialog („Als PDF sichern“)
+- **Word (.docx)** und **OpenDocument (.odt):** direkt in der App erzeugt, ohne pandoc und ohne Internet, mit echten Formatvorlagen (Überschriften, Zitat, Code), Listen, Tabellen, Links und echten Fußnoten. A4 mit 20 mm Rand.
 - **HTML:** eigenständige Seite mit eingebettetem Stil
 - **Markdown:** dein Original als `.md`
 
@@ -227,7 +228,7 @@ src/app/                   Layout-Stufen, Einstellungen, Plattform-Erkennung
 src/editor/                CodeMirror-Setup, Formatierung, Fokus, Hemingway, Statistik
 src/preview/               Markdown-Rendering, Scroll-Abgleich
 src/library/               IndexedDB-Bibliothek, Dateien öffnen und sichern
-src/export/                PDF, HTML, Markdown
+src/export/                PDF, Word, OpenDocument, HTML, Markdown
 src/pwa/                   Service-Worker-Registrierung, Update-Toast, Installationshinweis
 src/i18n/                  Deutsch und Englisch
 src/styles/                App, Vorschau, Druck
@@ -236,10 +237,20 @@ design/, tools/            Icon-Quellen und Icon-Skript
 
 ## Bekannte Grenzen
 
-- **Word und OpenDocument** fehlen: Dafür nutzen Feder und Feder4Mac pandoc, das im Browser nicht läuft. Exportiere als HTML oder Markdown und öffne die Datei in Word oder LibreOffice.
-- **Bilder mit relativem Pfad** (`![](bild.png)`) kann die Vorschau nicht anzeigen, weil eine Web-App keinen Zugriff auf den Ordner der Datei hat. Sie zeigt den Alternativtext.
-- **Dateien direkt zurückschreiben** geht nur in Chrome und Edge. Safari und iOS laden eine Kopie herunter.
-- Die Bibliothek gilt **pro Browser und Gerät**; es gibt keine Synchronisation.
+**Export**
+- **Word und OpenDocument ohne pandoc:** Feder4Web schreibt die Dateien selbst, schlanker als pandoc in Feder und Feder4Mac. Codeblöcke haben keine Syntaxfarben, HTML im Markdown wird weggelassen, Formeln gibt es nicht. Ein Inhaltsverzeichnis fügt Feder4Web nicht ein; dank echter Überschriften-Formatvorlagen kann Word oder LibreOffice es aber mit einem Klick erzeugen. Schriften: Calibri und Consolas (LibreOffice ersetzt sie, falls nötig, durch gleich breite Schriften).
+- **Bilder:** Bilder mit relativem Pfad (`![](bild.png)`) und Bilder aus dem Internet erscheinen in Vorschau, PDF, Word und OpenDocument nur als Alternativtext. Eine Web-App hat keinen Zugriff auf den Ordner der Datei, und Bilder aus dem Netz lädt Feder4Web bewusst nicht. Eingebettete `data:`-Bilder zeigt die Vorschau an.
+- **PDF** entsteht über den Druckdialog des Browsers. Kopf- und Fußzeilen des Browsers (Datum, Adresse) schaltest du dort unter „Weitere Einstellungen“ ab.
+- **iPhone und iPad:** Exportierte Dateien öffnen sich über das Teilen-Menü oder landen in der Dateien-App, nicht in einem Download-Ordner.
+
+**Dateien und Daten**
+- **Direkt in eine geöffnete Datei zurückschreiben** geht nur in Chrome und Edge. Safari und iOS laden eine Kopie herunter.
+- Die Bibliothek gilt **pro Browser und Gerät**; es gibt keine Synchronisation. Zwei Feder4Web-Kopien unter derselben Domain teilen sich eine Bibliothek.
+- Safari löscht die Daten nicht installierter Web-Apps nach etwa **7 Tagen ohne Besuch**. Installierte Apps sind davon nicht betroffen.
+
+**Bedienung**
+- Im Browser-Tab belegt der Browser einige Kürzel selbst (z. B. ⌘1–3, ⇧⌘N, ⇧⌘T in Chrome). In der installierten App sind sie frei.
+- **Firefox** kann Web-Apps auf dem Desktop nicht installieren; dort läuft Feder4Web als normaler Tab, auch offline.
 
 ## Prüfliste
 

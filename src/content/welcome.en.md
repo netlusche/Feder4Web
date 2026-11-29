@@ -1,6 +1,6 @@
 # Welcome to Feder4Web
 
-Feder4Web is a calm place to write, as a **Progressive Web App**. You write **Markdown**, and right next to it you instantly see how it looks. Export finished texts as *PDF*, *HTML* or *Markdown*.
+Feder4Web is a calm place to write, as a **Progressive Web App**. You write **Markdown**, and right next to it you instantly see how it looks. Export finished texts as *PDF*, *Word*, *OpenDocument*, *HTML* or *Markdown*.
 
 ## Your texts stay with you
 

@@ -4,6 +4,8 @@
 
 - Knöpfe für Fokus- und Hemingway-Modus oben rechts, wie in Feder4Mac (ersetzen die Abzeichen unten)
 - Einführung als Dokument in der Bibliothek statt als Dialog, wie in Feder und Feder4Mac
+- Export nach Word (.docx) und OpenDocument (.odt), direkt im Browser ohne pandoc: Formatvorlagen, Listen, Tabellen, Links, echte Fußnoten (neue Abhängigkeit: fflate)
+- Behoben: Die Vorschau hat Bilder kurz geladen, bevor sie durch den Alternativtext ersetzt wurden, auch Bilder aus dem Internet
 
 ## 1.0.0 – 2026-11-29
 
