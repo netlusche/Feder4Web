@@ -1,0 +1,248 @@
+<p align="center">
+  <img src="design/icon.svg" width="112" alt="Feder4Web icon">
+</p>
+
+<h1 align="center">Feder4Web</h1>
+
+<p align="center">
+  <b>Calm writing in Markdown, as a Progressive Web App.</b><br>
+  Live preview, focus mode, Hemingway mode and export to PDF, HTML and Markdown.<br>
+  Installable on iPhone, iPad, Mac, Linux and Windows. Works completely offline.
+</p>
+
+<p align="center">
+  <a href="README.de.md">🇩🇪 Deutsche Version</a>
+</p>
+
+<p align="center">
+  <img alt="Version 1.0.0" src="https://img.shields.io/badge/Version-1.0.0-2ec27e">
+  <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-3584e4">
+  <img alt="Progressive Web App" src="https://img.shields.io/badge/PWA-offline%20%7C%20installable-5a0fc8">
+  <img alt="Responsive" src="https://img.shields.io/badge/Responsive-320%20px%20to%20full%20screen-555">
+  <img alt="Languages English and German" src="https://img.shields.io/badge/Languages-EN%20%7C%20DE-6b7280">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/en/editor-light.png" width="860" alt="Feder4Web with editor and preview">
+</p>
+
+Feder4Web is the web version of [Feder](https://github.com/netlusche/Feder) (Linux) and [Feder4Mac](https://github.com/netlusche/Feder4Mac) (macOS). It is a **Progressive Web App (PWA)**: open it once in your browser, install it to your home screen or Dock, and from then on it starts like an app, in its own window without browser bars and **without an internet connection**. Your texts stay on your device.
+
+---
+
+## Contents
+
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Install as an app](#install-as-an-app)
+- [Hosting on your own server](#hosting-on-your-own-server)
+- [Updating](#updating)
+- [Building from source](#building-from-source)
+- [Responsive layout](#responsive-layout)
+- [Keyboard shortcuts](#keyboard-shortcuts)
+- [Your data](#your-data)
+- [Kept in sync with Feder and Feder4Mac](#kept-in-sync-with-feder-and-feder4mac)
+- [Project structure](#project-structure)
+- [Known limitations](#known-limitations)
+- [Checklist](#checklist)
+- [License](#license)
+
+## Features
+
+### ✍️ Writing
+- Markdown highlighting in a narrow, centred column with a monospace font
+- Lists continue on Enter (`-`, `*`, `+`, `1.`, tasks `- [ ]`, quotes `> `), an empty item ends the list
+- Find and replace, adjustable font size
+- Statistics at the bottom right: line, column, words, characters and reading time; compact in narrow windows (tap to switch)
+
+### 🧰 Formatting bar
+At the bottom left, in three groups, every button shows its shortcut as a tooltip:
+- **Text:** bold, italic, strikethrough, inline code
+- **Structure:** heading 1 to 3, bulleted list, numbered list, task list, quote
+- **Insert:** link, image, table, code block
+
+When space runs out, groups move behind the **+** button. Lists and quotes apply to all selected lines and are removed by tapping again.
+
+### 👁️ Live preview
+- Three views: editor only, editor and preview, preview only
+- The preview follows the line at the top of the editor
+- Tables, task lists, footnotes and code blocks
+- Links open outside the app, footnotes jump within the preview
+
+### 🎯 Focus mode
+Only the sentence you are writing stays bright. The line stays centred, like on a typewriter. Preview, library and formatting bar step back.
+
+### 🚫 Hemingway mode
+Deleting, cutting, overwriting a selection, moving text by drag and drop and undo are disabled, with a friendly hint. Write first, edit later. Formatting still works.
+
+### 📚 Library
+All texts are saved automatically and appear in the library: a sidebar on wide screens, a slide-in panel on medium ones, a page of its own on the iPhone. Open Markdown files or drop them onto the window.
+
+In Chrome and Edge an opened file stays linked to its text: **Save as Markdown File** writes straight back to the same file. Safari and iOS download the file instead.
+
+### 📤 Export
+- **PDF:** A4 with 20 mm margins, looks like the preview, via the print dialog (“Save as PDF”)
+- **HTML:** standalone page with embedded style
+- **Markdown:** your original as `.md`
+
+### 🌍 Two languages
+English and German, following the system language, switchable in the menu. The switch takes effect at once, without reloading.
+
+### 📲 Progressive Web App
+- Installable on iPhone, iPad, Mac (Safari and Chrome), Linux and Windows (Chrome, Edge)
+- Starts in its own window without browser UI when installed
+- Works **completely offline** after the first visit
+- New versions announce themselves with a hint; tapping **Reload** activates them, your texts stay untouched
+
+## Screenshots
+
+| Dark mode | Focus mode |
+|---|---|
+| <img src="docs/screenshots/en/editor-dark.png" alt="Dark mode" width="420"> | <img src="docs/screenshots/en/focus-dark.png" alt="Focus mode" width="420"> |
+| **iPad landscape** | **iPhone: editor and preview** |
+| <img src="docs/screenshots/en/ipad-landscape.png" alt="iPad landscape" width="420"> | <img src="docs/screenshots/en/iphone-editor.png" alt="iPhone editor" width="140"> <img src="docs/screenshots/en/iphone-preview.png" alt="iPhone preview" width="140"> |
+
+## Install as an app
+
+Open Feder4Web once in your browser, then:
+
+| Platform | How |
+|---|---|
+| **iPhone and iPad** (Safari) | Tap **Share**, then **Add to Home Screen**. |
+| **Mac** (Safari on macOS Sonoma or later) | Menu **File → Add to Dock …** |
+| **Mac, Linux, Windows** (Chrome, Edge) | Click the install icon on the right of the address bar, or **Install as App …** in Feder4Web's menu. |
+
+Feder4Web also shows these steps itself, matched to your device: menu at the top right → **Install as App …**. Firefox cannot install web apps on the desktop; there Feder4Web runs as a normal tab, offline too.
+
+**Uninstalling:** like any app (iOS: long-press the icon → Remove App; Mac Dock app: delete it from Applications; Chrome/Edge: app window menu → Uninstall). This also removes the saved texts, so export them first.
+
+## Hosting on your own server
+
+Feder4Web needs no server code, only static files and **HTTPS**. All paths are relative, so the same build runs unchanged in any sub-directory, for example `example.com/feder4web/`, or at a domain root.
+
+1. Build (see [Building from source](#building-from-source)):
+   ```bash
+   npm ci
+   npm run build
+   ```
+2. Upload the **contents** of `dist/` by SFTP/FTP into the target folder. Include the `.htaccess` (a hidden file; you may need to show hidden files in your FTP client).
+3. Open `https://example.com/feder4web/`. Done.
+
+The `.htaccess` (Apache) enforces HTTPS (required for service workers), serves the manifest with the right MIME type, makes sure `index.html`, `sw.js` and the manifest are never stale and caches the hashed files in `assets/` for a year.
+
+**Several apps on one domain:** apps on the same domain share browser storage. Feder4Web therefore uses only its own names (cache `feder4web-…`, database `feder4web`, settings `feder4web:…`) and only cleans up its own caches. Two Feder4Web copies in different folders of the same domain keep separate caches but share the library.
+
+**GitHub Pages:** every push to `main` builds and publishes Feder4Web via `.github/workflows/deploy.yml` at `https://netlusche.github.io/Feder4Web/`, which is a sub-directory too.
+
+## Updating
+
+1. Build the new version and upload the contents of `dist/` again. You may delete old files in `assets/`, but you don't have to.
+2. Open Feder4Web windows notice the update on their next start or when they come back to the front, and show **“A new version of Feder4Web is ready. Reload”**.
+3. After **Reload** the new version is active. The open text is saved first; the library is untouched.
+
+The cache version is derived automatically from the version number and the contents of all files; there is nothing to bump by hand.
+
+## Building from source
+
+You need **Node.js 20** or later.
+
+```bash
+git clone https://github.com/netlusche/Feder4Web.git
+cd Feder4Web
+npm ci
+npm run dev
+```
+
+`npm run dev` starts a development server (without service worker). `npm run build` creates the finished PWA in `dist/`, `npm run preview` serves it locally. `npm run icons` re-renders the PNG icons from `design/*.svg` with Chrome.
+
+## Responsive layout
+
+The layout follows the **available width**, not the device. It adapts live when you rotate, use Split View, Slide Over or Stage Manager on the iPad, or resize a desktop window, without reloading and without horizontal scrolling.
+
+| Tier | Width | Behaviour |
+|---|---|---|
+| narrow | below 700 px | one view with an editor/preview switch, library as its own page, compact bars |
+| medium | 700 to 1099 px | editor or split, library as a slide-in panel |
+| wide | from 1100 px | split, permanent collapsible sidebar |
+
+Split view needs at least 700 px for editor and preview. With less room Feder4Web shows a single view, and split view returns by itself as soon as the window is wide enough again. Cursor, selection and scroll position are kept. Within the tiers, bars, statistics and spacing adapt continuously with container queries and `clamp()`.
+
+## Keyboard shortcuts
+
+⌘ on Apple devices, Ctrl elsewhere.
+
+| Action | Keys |
+|---|---|
+| Bold / italic / inline code | ⌘B / ⌘I / ⇧⌘C |
+| Strikethrough | ⇧⌘X |
+| Heading 1 to 3 | ⌘1 / ⌘2 / ⌘3 |
+| Bulleted / numbered / task list | ⇧⌘L / ⇧⌘N / ⇧⌘O |
+| Quote | ⌘' |
+| Link / image / table | ⌘K / ⇧⌘I / ⇧⌘T |
+| Code block | ⌥⌘C |
+| Switch view | ⌥⌘P |
+| Focus mode | ⌘D |
+| Hemingway mode | ⇧⌘H |
+| Export | ⌘E |
+| Open file / save as file | ⌘O / ⌘S |
+| Find | ⌘F |
+| Larger / smaller / normal font | ⌘+ / ⌘− / ⌘0 |
+
+In a browser tab some shortcuts are taken by the browser (e.g. ⌘1–3, ⇧⌘N, ⇧⌘T in Chrome). In the installed app most of them are free. Every function is also available from the bar or the menu, including on an iPhone without a keyboard.
+
+## Your data
+
+- Feder4Web collects nothing and sends nothing. No account, no cloud, no telemetry.
+- Texts live in this browser's **IndexedDB** on this device. The service worker caches only the app itself, **never your texts**.
+- The preview loads **no images from the internet**; it shows the alt text instead. Scripts in Markdown never run.
+- Safari clears data of websites you have not visited for a while. Installed apps are exempt. So install Feder4Web, and export important texts as Markdown.
+- Other devices or browsers do not see your library. To move: save the text as Markdown and open it on the other device.
+
+## Kept in sync with Feder and Feder4Mac
+
+The three apps share no code, but these contents:
+
+| Content | Feder (Linux) | Feder4Mac | Feder4Web | Status |
+|---|---|---|---|---|
+| Preview style | `data/preview.css` | `Resources/preview.css` | `src/styles/preview.css` | same values, scoped to `.preview`, link colour slightly darker for contrast |
+| Introduction | `data/welcome.*.md` | `Resources/welcome.*.md` | `src/content/welcome.*.md` | adopted, plus library, offline and installation |
+| App icon | `io.github.netlusche.Feder.svg` | `design/AppIcon.svg` | `design/icon.svg`, `icon-maskable.svg` | same motif, plus a maskable variant |
+| Terms | `po/de.po` | `Localizable.xcstrings` | `src/i18n/de.ts` | adopted, web texts added |
+| Shortcuts | Ctrl | ⌘ | ⌘ or Ctrl | as in Feder4Mac |
+
+## Project structure
+
+```
+index.html                 app shell with manifest link and Apple meta tags
+public/                    manifest, icons, .htaccess (copied to dist/ as is)
+sw/sw.template.js          service worker; filled with file list and version at build time
+vite.config.ts             build with relative paths, writes dist/sw.js
+src/main.ts                wiring: editor, preview, library, menu, shortcuts
+src/app/                   layout tiers, settings, platform detection
+src/editor/                CodeMirror setup, formatting, focus, Hemingway, statistics
+src/preview/               Markdown rendering, scroll sync
+src/library/               IndexedDB library, opening and saving files
+src/export/                PDF, HTML, Markdown
+src/pwa/                   service worker registration, update toast, install hint
+src/i18n/                  English and German
+src/styles/                app, preview, print
+design/, tools/            icon sources and icon script
+```
+
+## Known limitations
+
+- **Word and OpenDocument** are missing: Feder and Feder4Mac use pandoc for them, which does not run in a browser. Export as HTML or Markdown and open the file in Word or LibreOffice.
+- **Images with a relative path** (`![](image.png)`) cannot be shown, because a web app has no access to the file's folder. The preview shows the alt text.
+- **Writing back to a file** only works in Chrome and Edge. Safari and iOS download a copy.
+- The library is **per browser and device**; there is no sync.
+
+## Checklist
+
+- [x] PWA: manifest and service worker without errors, installable, starts standalone and offline
+- [x] Update: deploy a new version → toast appears → active after reload, data unchanged
+- [x] Responsive: 320 px to full screen without horizontal scrolling; sizes 375 px, 430 px, 1024×768, 1366×1024, Split View 1/3 (438 px), landscape 812×375; selection and scroll position kept
+- [ ] Lighthouse: Accessibility ≥ 95, Best Practices without errors (check in Chrome DevTools → Lighthouse)
+
+## License
+
+[MIT](LICENSE) © 2026 netlusche

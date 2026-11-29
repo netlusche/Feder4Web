@@ -1,0 +1,248 @@
+<p align="center">
+  <img src="design/icon.svg" width="112" alt="Feder4Web-Icon">
+</p>
+
+<h1 align="center">Feder4Web</h1>
+
+<p align="center">
+  <b>Ruhig schreiben in Markdown, als Progressive Web App.</b><br>
+  Live-Vorschau, Fokus-Modus, Hemingway-Modus und Export nach PDF, HTML und Markdown.<br>
+  Installierbar auf iPhone, iPad, Mac, Linux und Windows. Funktioniert vollständig offline.
+</p>
+
+<p align="center">
+  <a href="README.md">🇬🇧 English version</a>
+</p>
+
+<p align="center">
+  <img alt="Version 1.0.0" src="https://img.shields.io/badge/Version-1.0.0-2ec27e">
+  <img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-3584e4">
+  <img alt="Progressive Web App" src="https://img.shields.io/badge/PWA-offline%20%7C%20installierbar-5a0fc8">
+  <img alt="Responsive" src="https://img.shields.io/badge/Responsive-320%20px%20bis%20Vollbild-555">
+  <img alt="Sprachen Deutsch und Englisch" src="https://img.shields.io/badge/Sprachen-DE%20%7C%20EN-6b7280">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/de/editor-light.png" width="860" alt="Feder4Web mit Editor und Vorschau">
+</p>
+
+Feder4Web ist die Web-Version von [Feder](https://github.com/netlusche/Feder) (Linux) und [Feder4Mac](https://github.com/netlusche/Feder4Mac) (macOS). Sie ist eine **Progressive Web App (PWA)**: Du öffnest sie einmal im Browser, installierst sie auf dem Home-Bildschirm oder im Dock, und ab dann startet sie wie eine App, in einem eigenen Fenster ohne Browserleiste und **ohne Internetverbindung**. Deine Texte bleiben auf deinem Gerät.
+
+---
+
+## Inhalt
+
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Installation als App](#installation-als-app)
+- [Auf dem eigenen Server betreiben (z. B. Strato)](#auf-dem-eigenen-server-betreiben)
+- [Aktualisieren](#aktualisieren)
+- [Aus dem Quellcode bauen](#aus-dem-quellcode-bauen)
+- [Responsive Layout](#responsive-layout)
+- [Tastenkürzel](#tastenkürzel)
+- [Deine Daten](#deine-daten)
+- [Abgleich mit Feder und Feder4Mac](#abgleich-mit-feder-und-feder4mac)
+- [Projektstruktur](#projektstruktur)
+- [Bekannte Grenzen](#bekannte-grenzen)
+- [Prüfliste](#prüfliste)
+- [Lizenz](#lizenz)
+
+## Features
+
+### ✍️ Schreiben
+- Markdown-Hervorhebung in einer schmalen, mittigen Textspalte mit Monospace-Schrift
+- Listen setzen sich mit Enter fort (`-`, `*`, `+`, `1.`, Aufgaben `- [ ]`, Zitate `> `), ein leerer Punkt beendet die Liste
+- Suchen und Ersetzen, anpassbare Schriftgröße
+- Statistik unten rechts: Zeile, Spalte, Wörter, Zeichen und Lesezeit; in schmalen Fenstern kompakt (Tippen wechselt die Anzeige)
+
+### 🧰 Formatierungsleiste
+Unten links in drei Gruppen, jeder Knopf zeigt sein Kürzel als Tooltip:
+- **Text:** fett, kursiv, durchgestrichen, Inline-Code
+- **Struktur:** Überschrift 1 bis 3, Aufzählung, nummerierte Liste, Aufgabenliste, Zitat
+- **Einfügen:** Link, Bild, Tabelle, Codeblock
+
+Wird es eng, wandern Gruppen hinter den Knopf **+**. Listen und Zitate gelten für alle markierten Zeilen und lassen sich durch erneutes Tippen wieder entfernen.
+
+### 👁️ Live-Vorschau
+- Drei Ansichten: nur Editor, Editor und Vorschau, nur Vorschau
+- Die Vorschau folgt beim Scrollen der Stelle, die im Editor oben steht
+- Tabellen, Aufgabenlisten, Fußnoten und Codeblöcke
+- Links öffnen außerhalb der App, Fußnoten springen innerhalb der Vorschau
+
+### 🎯 Fokus-Modus
+Nur der Satz, an dem du gerade schreibst, bleibt hell. Die Zeile bleibt mittig wie bei einer Schreibmaschine. Vorschau, Bibliothek und Formatierungsleiste treten zurück.
+
+### 🚫 Hemingway-Modus
+Löschen, Ausschneiden, Überschreiben einer Auswahl, Verschieben per Drag & Drop und Widerrufen sind gesperrt, mit einem freundlichen Hinweis. Erst schreiben, später redigieren. Formatieren funktioniert weiterhin.
+
+### 📚 Bibliothek
+Alle Texte werden automatisch gesichert und erscheinen in der Bibliothek: breit als Seitenleiste, mittel als einblendbares Panel, auf dem iPhone als eigene Seite. Markdown-Dateien kannst du öffnen oder ins Fenster ziehen.
+
+In Chrome und Edge bleibt eine geöffnete Datei mit dem Text verknüpft: **Als Markdown-Datei sichern** schreibt direkt zurück in dieselbe Datei. Safari und iOS laden die Datei stattdessen herunter.
+
+### 📤 Export
+- **PDF:** A4 mit 20 mm Rand, gesetzt wie die Vorschau, über den Druckdialog („Als PDF sichern“)
+- **HTML:** eigenständige Seite mit eingebettetem Stil
+- **Markdown:** dein Original als `.md`
+
+### 🌍 Zwei Sprachen
+Deutsch und Englisch, nach Systemsprache, umschaltbar im Menü. Der Wechsel greift sofort, ohne Neuladen.
+
+### 📲 Progressive Web App
+- Installierbar auf iPhone, iPad, Mac (Safari und Chrome), Linux und Windows (Chrome, Edge)
+- Startet installiert im eigenen Fenster ohne Browseroberfläche
+- Funktioniert nach dem ersten Laden **vollständig offline**
+- Neue Versionen kündigen sich mit einem Hinweis an; ein Tippen auf **Neu laden** aktiviert sie, deine Texte bleiben dabei unverändert
+
+## Screenshots
+
+| Dunkelmodus | Fokus-Modus |
+|---|---|
+| <img src="docs/screenshots/de/editor-dark.png" alt="Dunkelmodus" width="420"> | <img src="docs/screenshots/de/focus-dark.png" alt="Fokus-Modus" width="420"> |
+| **iPad quer** | **iPhone: Editor und Vorschau** |
+| <img src="docs/screenshots/de/ipad-landscape.png" alt="iPad im Querformat" width="420"> | <img src="docs/screenshots/de/iphone-editor.png" alt="iPhone Editor" width="140"> <img src="docs/screenshots/de/iphone-preview.png" alt="iPhone Vorschau" width="140"> |
+
+## Installation als App
+
+Öffne Feder4Web einmal im Browser. Danach:
+
+| Plattform | So geht's |
+|---|---|
+| **iPhone und iPad** (Safari) | Tippe auf **Teilen** und dann auf **Zum Home-Bildschirm**. |
+| **Mac** (Safari ab macOS Sonoma) | Menü **Ablage → Zum Dock hinzufügen …** |
+| **Mac, Linux, Windows** (Chrome, Edge) | Klicke auf das Installationssymbol rechts in der Adressleiste, oder im Menü von Feder4Web auf **Als App installieren …** |
+
+Feder4Web zeigt dir diese Anleitung auch selbst: im Menü oben rechts unter **Als App installieren …**, passend zu deinem Gerät. Firefox kann Web-Apps auf dem Desktop nicht installieren; dort läuft Feder4Web als normaler Tab, auch offline.
+
+**Deinstallieren:** wie jede App (iOS: Symbol lange drücken → App entfernen; Mac-Dock: im Finder unter „Programme“ löschen; Chrome/Edge: im App-Fenster Menü → Deinstallieren). Damit verschwinden auch die gespeicherten Texte, exportiere sie also vorher.
+
+## Auf dem eigenen Server betreiben
+
+Feder4Web braucht keinen Server-Code, nur statische Dateien und **HTTPS**. Alle Pfade sind relativ. Dasselbe Build läuft deshalb unverändert in jedem Unterverzeichnis, etwa `example.com/feder4web/` oder `example.org/schreiben/`, zum Beispiel auf einem Webspace bei Strato, und genauso auf einer Domain-Wurzel.
+
+1. Bauen (siehe [Aus dem Quellcode bauen](#aus-dem-quellcode-bauen)):
+   ```bash
+   npm ci
+   npm run build
+   ```
+2. Den **Inhalt** von `dist/` per SFTP/FTP in den Zielordner laden, z. B. `htdocs/feder4web/`. Die mitgelieferte `.htaccess` gehört dazu (versteckte Datei, im FTP-Programm ggf. einblenden).
+3. Im Browser `https://deine-domain.de/feder4web/` öffnen. Fertig.
+
+Die `.htaccess` erzwingt HTTPS (Pflicht für Service Worker), liefert das Manifest mit dem richtigen MIME-Typ aus, sorgt dafür, dass `index.html`, `sw.js` und das Manifest nie veralten und dass die Dateien mit Hash in `assets/` ein Jahr gecacht werden.
+
+**Mehrere Apps unter einer Domain:** Apps unter derselben Domain teilen sich Browser-Speicher. Feder4Web benutzt deshalb nur eigene Namen (Cache `feder4web-…`, Datenbank `feder4web`, Einstellungen `feder4web:…`) und räumt nur die eigenen Caches auf. Andere Apps unter derselben Domain bleiben unberührt. Zwei Feder4Web-Kopien in verschiedenen Ordnern derselben Domain behalten je ihren eigenen Cache, teilen sich aber die Bibliothek.
+
+**GitHub Pages:** Jeder Push auf `main` baut und veröffentlicht Feder4Web über `.github/workflows/deploy.yml` unter `https://netlusche.github.io/Feder4Web/`, auch das ist ein Unterverzeichnis.
+
+## Aktualisieren
+
+1. Neue Version bauen und den Inhalt von `dist/` wieder hochladen. Alte Dateien in `assets/` darfst du löschen, müssen aber nicht.
+2. Offene Feder4Web-Fenster bemerken das Update beim nächsten Start oder wenn sie wieder in den Vordergrund kommen, und zeigen **„Eine neue Version von Feder4Web ist bereit. Neu laden“**.
+3. Nach **Neu laden** ist die neue Version aktiv. Der offene Text wird vorher gesichert, die Bibliothek bleibt unverändert.
+
+Die Cache-Version ergibt sich automatisch aus Versionsnummer und Inhalt aller Dateien; du musst sie nicht von Hand hochzählen.
+
+## Aus dem Quellcode bauen
+
+Du brauchst **Node.js 20** oder neuer.
+
+```bash
+git clone https://github.com/netlusche/Feder4Web.git
+cd Feder4Web
+npm ci
+npm run dev
+```
+
+`npm run dev` startet einen Entwicklungsserver (ohne Service Worker). `npm run build` erzeugt die fertige PWA in `dist/`, `npm run preview` zeigt sie lokal an. `npm run icons` rendert die PNG-Icons aus `design/*.svg` mit Chrome neu.
+
+## Responsive Layout
+
+Das Layout richtet sich nach der **verfügbaren Breite**, nicht nach dem Gerät. Es passt sich live an, beim Drehen, in Split View, Slide Over und Stage Manager auf dem iPad oder beim Ziehen eines Desktop-Fensters, ohne Neuladen und ohne horizontales Scrollen.
+
+| Stufe | Breite | Verhalten |
+|---|---|---|
+| schmal | unter 700 px | eine Ansicht mit Umschalter Editor/Vorschau, Bibliothek als eigene Seite, kompakte Leisten |
+| mittel | 700 bis 1099 px | Editor oder geteilt, Bibliothek als einblendbares Panel |
+| breit | ab 1100 px | geteilt, Seitenleiste dauerhaft und einklappbar |
+
+Geteilt braucht mindestens 700 px für Editor und Vorschau. Ist weniger Platz, zeigt Feder4Web eine Ansicht. Wird das Fenster wieder breit genug, kehrt die geteilte Ansicht von selbst zurück. Cursor, Auswahl und Scrollposition bleiben dabei erhalten. Innerhalb der Stufen passen sich Leisten, Statistik und Abstände über Container Queries und `clamp()` stufenlos an.
+
+## Tastenkürzel
+
+Auf Apple-Geräten mit ⌘, sonst mit Strg.
+
+| Aktion | Kürzel |
+|---|---|
+| Fett / Kursiv / Inline-Code | ⌘B / ⌘I / ⇧⌘C |
+| Durchgestrichen | ⇧⌘X |
+| Überschrift 1 bis 3 | ⌘1 / ⌘2 / ⌘3 |
+| Aufzählung / Nummerierte Liste / Aufgabenliste | ⇧⌘L / ⇧⌘N / ⇧⌘O |
+| Zitat | ⌘' |
+| Link / Bild / Tabelle | ⌘K / ⇧⌘I / ⇧⌘T |
+| Codeblock | ⌥⌘C |
+| Ansicht wechseln | ⌥⌘P |
+| Fokus-Modus | ⌘D |
+| Hemingway-Modus | ⇧⌘H |
+| Exportieren | ⌘E |
+| Datei öffnen / als Datei sichern | ⌘O / ⌘S |
+| Suchen | ⌘F |
+| Schrift größer / kleiner / normal | ⌘+ / ⌘− / ⌘0 |
+
+Im Browser-Tab belegt der Browser einige Kürzel selbst (z. B. ⌘1–3, ⇧⌘N, ⇧⌘T in Chrome). In der installierten App sind die meisten frei. Jede Funktion erreichst du außerdem über die Leiste oder das Menü, auch auf dem iPhone ohne Tastatur.
+
+## Deine Daten
+
+- Feder4Web sammelt nichts und sendet nichts. Es gibt kein Konto, keine Cloud und keine Telemetrie.
+- Texte liegen in der **IndexedDB** dieses Browsers auf diesem Gerät. Der Service Worker cacht nur die App selbst, **nie deine Texte**.
+- Die Vorschau lädt **keine Bilder aus dem Internet**; sie zeigt stattdessen den Alternativtext. Skripte in Markdown werden nie ausgeführt.
+- Safari löscht Daten von Websites, die du länger nicht besuchst. Installierte Apps sind davon ausgenommen. Installiere Feder4Web deshalb, und exportiere wichtige Texte als Markdown.
+- Andere Geräte oder Browser sehen deine Bibliothek nicht. Zum Umziehen: Text als Markdown sichern und auf dem anderen Gerät öffnen.
+
+## Abgleich mit Feder und Feder4Mac
+
+Die drei Apps teilen sich keinen Code, aber diese Inhalte:
+
+| Inhalt | Feder (Linux) | Feder4Mac | Feder4Web | Stand |
+|---|---|---|---|---|
+| Vorschau-Stil | `data/preview.css` | `Resources/preview.css` | `src/styles/preview.css` | gleiche Werte, auf `.preview` begrenzt, Linkfarbe für Kontrast etwas dunkler |
+| Einführung | `data/welcome.*.md` | `Resources/welcome.*.md` | `src/content/welcome.*.md` | übernommen, ergänzt um Bibliothek, Offline und Installation |
+| App-Icon | `io.github.netlusche.Feder.svg` | `design/AppIcon.svg` | `design/icon.svg`, `icon-maskable.svg` | gleiches Motiv, zusätzlich eine maskable-Variante |
+| Begriffe | `po/de.po` | `Localizable.xcstrings` | `src/i18n/de.ts` | übernommen, Web-eigene Texte ergänzt |
+| Kürzel | Strg | ⌘ | ⌘ bzw. Strg | wie Feder4Mac |
+
+## Projektstruktur
+
+```
+index.html                 App-Shell mit Manifest-Link und Apple-Meta-Tags
+public/                    Manifest, Icons, .htaccess (unverändert nach dist/)
+sw/sw.template.js          Service Worker; beim Build mit Dateiliste und Version gefüllt
+vite.config.ts             Build mit relativen Pfaden, erzeugt dist/sw.js
+src/main.ts                Verdrahtung: Editor, Vorschau, Bibliothek, Menü, Kürzel
+src/app/                   Layout-Stufen, Einstellungen, Plattform-Erkennung
+src/editor/                CodeMirror-Setup, Formatierung, Fokus, Hemingway, Statistik
+src/preview/               Markdown-Rendering, Scroll-Abgleich
+src/library/               IndexedDB-Bibliothek, Dateien öffnen und sichern
+src/export/                PDF, HTML, Markdown
+src/pwa/                   Service-Worker-Registrierung, Update-Toast, Installationshinweis
+src/i18n/                  Deutsch und Englisch
+src/styles/                App, Vorschau, Druck
+design/, tools/            Icon-Quellen und Icon-Skript
+```
+
+## Bekannte Grenzen
+
+- **Word und OpenDocument** fehlen: Dafür nutzen Feder und Feder4Mac pandoc, das im Browser nicht läuft. Exportiere als HTML oder Markdown und öffne die Datei in Word oder LibreOffice.
+- **Bilder mit relativem Pfad** (`![](bild.png)`) kann die Vorschau nicht anzeigen, weil eine Web-App keinen Zugriff auf den Ordner der Datei hat. Sie zeigt den Alternativtext.
+- **Dateien direkt zurückschreiben** geht nur in Chrome und Edge. Safari und iOS laden eine Kopie herunter.
+- Die Bibliothek gilt **pro Browser und Gerät**; es gibt keine Synchronisation.
+
+## Prüfliste
+
+- [x] PWA: Manifest und Service Worker ohne Fehler, installierbar, startet standalone und offline
+- [x] Update: neue Version deployen → Toast erscheint → nach Neuladen aktiv, Daten unverändert
+- [x] Responsive: 320 px bis Vollbild ohne horizontales Scrollen; Testgrößen 375 px, 430 px, 1024×768, 1366×1024, Split View 1/3 (438 px), Quer 812×375; Auswahl und Scrollposition bleiben erhalten
+- [ ] Lighthouse: Accessibility ≥ 95, Best Practices ohne Fehler (in Chrome DevTools → Lighthouse prüfen)
+
+## Lizenz
+
+[MIT](LICENSE) © 2026 netlusche

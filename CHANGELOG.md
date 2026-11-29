@@ -1,0 +1,16 @@
+# Changelog
+
+## 1.0.0 – 2026-11-29
+
+Erste Version von Feder4Web, der Progressive Web App zu Feder (Linux) und Feder4Mac.
+
+- Markdown-Editor (CodeMirror 6) mit Hervorhebung, Listen-Fortsetzung, Suchen und Ersetzen
+- Live-Vorschau mit Tabellen, Aufgabenlisten, Fußnoten und Scroll-Abgleich
+- Formatierungsleiste in drei Gruppen mit Kürzeln wie in Feder4Mac
+- Fokus-Modus mit Schreibmaschinen-Scrollen, Hemingway-Modus
+- Bibliothek in IndexedDB mit automatischem Sichern; Dateien öffnen, ablegen und (Chrome/Edge) zurückschreiben
+- Export als PDF (Druckdialog, A4), HTML und Markdown
+- Responsive Layout in drei Stufen (schmal, mittel, breit) mit automatischem Rückfall der geteilten Ansicht
+- PWA: Manifest, Service Worker mit versioniertem Cache, offline, Update-Toast, Installationshinweis je Plattform
+- Läuft in jedem Unterverzeichnis; `.htaccess` für Apache-Webspace, GitHub-Pages-Workflow
+- Deutsch und Englisch, Hell- und Dunkelmodus
