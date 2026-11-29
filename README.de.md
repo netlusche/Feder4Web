@@ -126,13 +126,11 @@ Feder4Web zeigt dir diese Anleitung auch selbst: im Menü oben rechts unter **Al
 
 Feder4Web braucht keinen Server-Code, nur statische Dateien und **HTTPS**. Alle Pfade sind relativ. Dasselbe Build läuft deshalb unverändert in jedem Unterverzeichnis, etwa `example.com/feder4web/` oder `example.org/schreiben/`, zum Beispiel auf einem Webspace bei Strato, und genauso auf einer Domain-Wurzel.
 
-1. Bauen (siehe [Aus dem Quellcode bauen](#aus-dem-quellcode-bauen)):
-   ```bash
-   npm ci
-   npm run build
-   ```
-2. Den **Inhalt** von `dist/` per SFTP/FTP in den Zielordner laden, z. B. `htdocs/feder4web/`. Die mitgelieferte `.htaccess` gehört dazu (versteckte Datei, im FTP-Programm ggf. einblenden).
+1. Lade `Feder4Web-1.0.0.zip` von der [Release-Seite](https://github.com/netlusche/Feder4Web/releases) herunter und entpacke es. Du erhältst einen Ordner `feder4web`.
+2. Lade diesen Ordner per SFTP/FTP auf deinen Webspace, z. B. nach `htdocs/feder4web/`. Den Namen darfst du frei wählen, auch einen anderen Ort. Die mitgelieferte `.htaccess` gehört dazu: Sie ist eine versteckte Datei, im Finder mit ⇧⌘. sichtbar, im FTP-Programm ggf. „versteckte Dateien anzeigen“ einschalten.
 3. Im Browser `https://deine-domain.de/feder4web/` öffnen. Fertig.
+
+**Selbst bauen** statt das ZIP zu nehmen (siehe [Aus dem Quellcode bauen](#aus-dem-quellcode-bauen)): `npm ci` und `npm run build`, dann den **Inhalt** von `dist/` hochladen.
 
 Die `.htaccess` erzwingt HTTPS (Pflicht für Service Worker), liefert das Manifest mit dem richtigen MIME-Typ aus, sorgt dafür, dass `index.html`, `sw.js` und das Manifest nie veralten und dass die Dateien mit Hash in `assets/` ein Jahr gecacht werden.
 
@@ -142,7 +140,7 @@ Die `.htaccess` erzwingt HTTPS (Pflicht für Service Worker), liefert das Manife
 
 ## Aktualisieren
 
-1. Neue Version bauen und den Inhalt von `dist/` wieder hochladen. Alte Dateien in `assets/` darfst du löschen, müssen aber nicht.
+1. Das ZIP der neuen Version herunterladen (oder neu bauen) und den Inhalt wieder in denselben Ordner hochladen. Alte Dateien in `assets/` darfst du löschen, müssen aber nicht.
 2. Offene Feder4Web-Fenster bemerken das Update beim nächsten Start oder wenn sie wieder in den Vordergrund kommen, und zeigen **„Eine neue Version von Feder4Web ist bereit. Neu laden“**.
 3. Nach **Neu laden** ist die neue Version aktiv. Der offene Text wird vorher gesichert, die Bibliothek bleibt unverändert.
 

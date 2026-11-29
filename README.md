@@ -126,13 +126,11 @@ Feder4Web also shows these steps itself, matched to your device: menu at the top
 
 Feder4Web needs no server code, only static files and **HTTPS**. All paths are relative, so the same build runs unchanged in any sub-directory, for example `example.com/feder4web/`, or at a domain root.
 
-1. Build (see [Building from source](#building-from-source)):
-   ```bash
-   npm ci
-   npm run build
-   ```
-2. Upload the **contents** of `dist/` by SFTP/FTP into the target folder. Include the `.htaccess` (a hidden file; you may need to show hidden files in your FTP client).
+1. Download `Feder4Web-1.0.0.zip` from the [releases page](https://github.com/netlusche/Feder4Web/releases) and unzip it. You get a folder `feder4web`.
+2. Upload this folder by SFTP/FTP to your web space, e.g. to `htdocs/feder4web/`. Any name and location will do. Include the `.htaccess`: it is a hidden file (⇧⌘. shows it in the Finder; in your FTP client you may need to turn on “show hidden files”).
 3. Open `https://example.com/feder4web/`. Done.
+
+**Build it yourself** instead of using the ZIP (see [Building from source](#building-from-source)): `npm ci` and `npm run build`, then upload the **contents** of `dist/`.
 
 The `.htaccess` (Apache) enforces HTTPS (required for service workers), serves the manifest with the right MIME type, makes sure `index.html`, `sw.js` and the manifest are never stale and caches the hashed files in `assets/` for a year.
 
@@ -142,7 +140,7 @@ The `.htaccess` (Apache) enforces HTTPS (required for service workers), serves t
 
 ## Updating
 
-1. Build the new version and upload the contents of `dist/` again. You may delete old files in `assets/`, but you don't have to.
+1. Download the ZIP of the new version (or build it) and upload its contents into the same folder again. You may delete old files in `assets/`, but you don't have to.
 2. Open Feder4Web windows notice the update on their next start or when they come back to the front, and show **“A new version of Feder4Web is ready. Reload”**.
 3. After **Reload** the new version is active. The open text is saved first; the library is untouched.
 

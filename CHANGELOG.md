@@ -1,13 +1,5 @@
 # Changelog
 
-## Unveröffentlicht
-
-- Knöpfe für Fokus- und Hemingway-Modus oben rechts, wie in Feder4Mac (ersetzen die Abzeichen unten)
-- Einführung als Dokument in der Bibliothek statt als Dialog, wie in Feder und Feder4Mac
-- Export nach Word (.docx) und OpenDocument (.odt), direkt im Browser ohne pandoc: Formatvorlagen, Listen, Tabellen, Links, echte Fußnoten (neue Abhängigkeit: fflate)
-- Behoben: Word meldete „nicht lesbaren Inhalt“, wenn eine Fußnote einen Link enthielt (Fußnoten bekommen jetzt eine eigene Verweisliste)
-- Behoben: Die Vorschau hat Bilder kurz geladen, bevor sie durch den Alternativtext ersetzt wurden, auch Bilder aus dem Internet
-
 ## 1.0.0 – 2026-11-29
 
 Erste Version von Feder4Web, der Progressive Web App zu Feder (Linux) und Feder4Mac.
@@ -15,10 +7,12 @@ Erste Version von Feder4Web, der Progressive Web App zu Feder (Linux) und Feder4
 - Markdown-Editor (CodeMirror 6) mit Hervorhebung, Listen-Fortsetzung, Suchen und Ersetzen
 - Live-Vorschau mit Tabellen, Aufgabenlisten, Fußnoten und Scroll-Abgleich
 - Formatierungsleiste in drei Gruppen mit Kürzeln wie in Feder4Mac
-- Fokus-Modus mit Schreibmaschinen-Scrollen, Hemingway-Modus
+- Fokus-Modus mit Schreibmaschinen-Scrollen und Hemingway-Modus, beide mit eigenem Knopf oben rechts
 - Bibliothek in IndexedDB mit automatischem Sichern; Dateien öffnen, ablegen und (Chrome/Edge) zurückschreiben
-- Export als PDF (Druckdialog, A4), HTML und Markdown
+- Export als PDF (Druckdialog, A4), Word (.docx), OpenDocument (.odt), HTML und Markdown; Word und ODT direkt im Browser ohne pandoc, mit Formatvorlagen, Listen, Tabellen, Links und echten Fußnoten
+- Einführung als Dokument in der Bibliothek, beim ersten Start und jederzeit über das Menü
 - Responsive Layout in drei Stufen (schmal, mittel, breit) mit automatischem Rückfall der geteilten Ansicht
 - PWA: Manifest, Service Worker mit versioniertem Cache, offline, Update-Toast, Installationshinweis je Plattform
-- Läuft in jedem Unterverzeichnis; `.htaccess` für Apache-Webspace, GitHub-Pages-Workflow
+- Läuft in jedem Unterverzeichnis; fertiges Paket zum Hochladen, `.htaccess` für Apache-Webspace, GitHub-Pages-Workflow
 - Deutsch und Englisch, Hell- und Dunkelmodus
+- Datenschutz: keine Telemetrie, keine Bilder aus dem Internet, Texte bleiben auf dem Gerät
