@@ -1,0 +1,53 @@
+/* Preview style. Based on preview.css of Feder (Linux) and Feder4Mac, same values,
+   scoped to .preview and with light/dark from the system instead of html.dark.
+   Web adjustments: link colour #1c71d8 (instead of #3584e4) for WCAG contrast on white,
+   system monospace font for code, no pandoc highlighting classes. */
+.preview {
+  --pv-fg: #1e1e1e; --pv-muted: #5e5c64; --pv-bg: #ffffff; --pv-code: #f6f5f4;
+  --pv-border: #deddda; --pv-accent: #3584e4; --pv-link: #1c71d8;
+  color: var(--pv-fg);
+  font: 16px/1.65 "Cantarell", "Inter", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  max-width: 44em;
+  margin: 0 auto;
+  padding: clamp(20px, 5cqi, 36px) clamp(16px, 5cqi, 32px) 80px;
+  overflow-wrap: break-word;
+}
+@media (prefers-color-scheme: dark) {
+  .preview {
+    --pv-fg: #f0f0f0; --pv-muted: #a8a8b0; --pv-bg: #1d1d20; --pv-code: #2a2a2e;
+    --pv-border: #3a3a40; --pv-accent: #78aeed; --pv-link: #78aeed;
+  }
+}
+.preview h1, .preview h2, .preview h3, .preview h4 { line-height: 1.25; margin: 1.6em 0 .6em; font-weight: 800; }
+.preview h1 { font-size: 2.1em; margin-top: .4em; }
+.preview h2 { font-size: 1.5em; padding-bottom: .25em; border-bottom: 1px solid var(--pv-border); }
+.preview h3 { font-size: 1.2em; }
+.preview p, .preview ul, .preview ol, .preview blockquote, .preview table, .preview pre { margin: 0 0 1em; }
+.preview a { color: var(--pv-link); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--pv-link) 35%, transparent); }
+.preview a:hover { border-bottom-color: var(--pv-link); }
+.preview blockquote { margin-left: 0; padding: .2em 1em; border-left: 4px solid var(--pv-accent);
+  background: color-mix(in srgb, var(--pv-accent) 7%, transparent); border-radius: 0 8px 8px 0; color: var(--pv-fg); }
+.preview blockquote p { margin: .5em 0; }
+.preview code { font: .9em ui-monospace, "SF Mono", "IBM Plex Mono", Menlo, "DejaVu Sans Mono", monospace;
+  background: var(--pv-code); padding: .12em .35em; border-radius: 5px; }
+.preview pre { background: var(--pv-code); padding: 14px 16px; border-radius: 10px; overflow-x: auto; }
+.preview pre code { padding: 0; background: none; font-size: .88em; }
+.preview pre code a { border: 0; }
+.preview table { border-collapse: collapse; width: 100%; font-size: .95em; display: block; overflow-x: auto; }
+.preview th, .preview td { border: 1px solid var(--pv-border); padding: 7px 10px; text-align: left; vertical-align: top; }
+.preview th { background: var(--pv-code); }
+.preview img { max-width: 100%; border-radius: 8px; }
+.preview hr { border: 0; border-top: 1px solid var(--pv-border); margin: 2em 0; }
+.preview li { margin: .2em 0; }
+.preview li.task-list-item { list-style: none; }
+.preview .task-list-item-checkbox { margin: 0 .45em 0 -1.35em; vertical-align: middle; }
+.preview .footnotes, .preview .footnotes-sep + section { font-size: .9em; color: var(--pv-muted); }
+.preview .footnote-ref a, .preview .footnote-backref { border: 0; }
+.preview .empty { color: var(--pv-muted); text-align: center; margin-top: 30vh; font-style: italic; }
+.preview .image-placeholder { color: var(--pv-muted); font-style: italic; }
+@media print {
+  .preview { font-size: 11pt; max-width: none; padding: 0; color: #1e1e1e; }
+  .preview h2 { break-after: avoid; }
+  .preview pre, .preview blockquote, .preview table, .preview img { break-inside: avoid; }
+  .preview a { border: 0; }
+}

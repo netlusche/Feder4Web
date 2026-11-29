@@ -1,0 +1,15 @@
+/* PDF export: only the print copy (#print-root) is printed, A4 with 20 mm margins, always light. */
+#print-root { display: none; }
+
+@media print {
+  @page { size: A4; margin: 20mm; }
+  html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+  body > *:not(#print-root) { display: none !important; }
+  #print-root { display: block; color-scheme: light; }
+  #print-root .preview {
+    --pv-fg: #1e1e1e; --pv-muted: #5e5c64; --pv-bg: #ffffff; --pv-code: #f6f5f4;
+    --pv-border: #deddda; --pv-accent: #3584e4; --pv-link: #1c71d8;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  #print-root .preview table { display: table; }
+}
