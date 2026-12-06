@@ -1,5 +1,6 @@
 import { zipSync, strToU8 } from 'fflate';
-import { TASK_BOX, xml, type Block, type Inline, type OfficeDoc, type Span, type Align } from './office';
+import { t } from '../i18n';
+import { TASK_BOX, xml, diagramSizeCm, type Block, type Inline, type OfficeDoc, type Span, type Align } from './office';
 
 /**
  * OpenDocument Text (.odt) from the document model, with real paragraph styles
@@ -14,6 +15,7 @@ const NS =
   'xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" ' +
   'xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" ' +
   'xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" ' +
+  'xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" ' +
   'xmlns:xlink="http://www.w3.org/1999/xlink" ' +
   'xmlns:dc="http://purl.org/dc/elements/1.1/" ' +
   'xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" ' +
@@ -27,6 +29,8 @@ interface Ctx {
   footnotes: Map<number, Block[]>;
   usedNotes: Set<number>;
   tables: number;
+  /** Diagram pictures in Pictures/. */
+  images: Uint8Array[];
 }
 
 /** ODF collapses runs of spaces and drops leading ones: encode them explicitly. */
@@ -99,6 +103,21 @@ function blocks(list: Block[], ctx: Ctx, where: Where): string {
       case 'quote':
         out += blocks(block.blocks, ctx, { ...where, quote: true, prefix: undefined });
         break;
+      case 'diagram': {
+        if (!block.image) {
+          out += blocks([{ type: 'code', text: block.code }], ctx, where);
+          break;
+        }
+        ctx.images.push(block.image.png);
+        const n = ctx.images.length;
+        const size = diagramSizeCm(block.image.width, block.image.height);
+        out +=
+          `<text:p text:style-name="Diagram"><draw:frame draw:name="${xml(t('preview.diagram'))} ${n}" draw:style-name="DiagramFrame" text:anchor-type="as-char" ` +
+          `svg:width="${size.w.toFixed(3)}cm" svg:height="${size.h.toFixed(3)}cm" draw:z-index="0">` +
+          `<draw:image xlink:href="Pictures/diagram-${n}.png" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/>` +
+          '</draw:frame></text:p>';
+        break;
+      }
       case 'code':
         out += `<text:p text:style-name="Preformatted_20_Text">${block.text.split('\n').map(text).join('<text:line-break/>')}</text:p>`;
         break;
@@ -165,6 +184,7 @@ ${[1, 2, 3, 4, 5, 6].map(heading).join('\n')}
 <style:style style:name="Table_20_Contents" style:display-name="Table Contents" style:family="paragraph" style:parent-style-name="Standard" style:class="extra"><style:paragraph-properties fo:margin-top="0.05cm" fo:margin-bottom="0.05cm"/></style:style>
 <style:style style:name="Table_20_Heading" style:display-name="Table Heading" style:family="paragraph" style:parent-style-name="Table_20_Contents" style:class="extra"><style:text-properties fo:font-weight="bold" style:font-weight-complex="bold"/></style:style>
 <style:style style:name="Footnote" style:family="paragraph" style:parent-style-name="Standard" style:class="extra"><style:paragraph-properties fo:margin-left="0.4cm" fo:text-indent="-0.4cm"/><style:text-properties fo:font-size="9pt"/></style:style>
+<style:style style:name="Diagram" style:family="paragraph" style:parent-style-name="Standard" style:class="text"><style:paragraph-properties fo:text-align="center" fo:margin-top="0.2cm" fo:margin-bottom="0.4cm" fo:keep-with-next="always"/></style:style>
 <style:style style:name="Horizontal_20_Line" style:display-name="Horizontal Line" style:family="paragraph" style:parent-style-name="Standard" style:class="html"><style:paragraph-properties fo:margin-top="0.2cm" fo:margin-bottom="0.4cm" fo:border-bottom="0.5pt solid #deddda" fo:padding="0cm"/><style:text-properties fo:font-size="4pt"/></style:style>
 <style:style style:name="Source_20_Text" style:display-name="Source Text" style:family="text"><style:text-properties style:font-name="Consolas" fo:font-size="10pt" fo:background-color="#f6f5f4"/></style:style>
 <style:style style:name="Internet_20_link" style:display-name="Internet link" style:family="text"><style:text-properties fo:color="#1c71d8" style:text-underline-style="solid" style:text-underline-width="auto" style:text-underline-color="font-color"/></style:style>
@@ -182,7 +202,7 @@ ${[1, 2, 3, 4, 5, 6].map(heading).join('\n')}
 }
 
 export function buildOdt(doc: OfficeDoc, language: string): Uint8Array {
-  const ctx: Ctx = { spanStyles: new Map(), cellStyles: new Map(), footnotes: doc.footnotes, usedNotes: new Set(), tables: 0 };
+  const ctx: Ctx = { spanStyles: new Map(), cellStyles: new Map(), footnotes: doc.footnotes, usedNotes: new Set(), tables: 0, images: [] };
   const body = blocks(doc.blocks, ctx, { quote: false });
 
   const auto =
@@ -201,6 +221,7 @@ export function buildOdt(doc: OfficeDoc, language: string): Uint8Array {
         return `<style:style style:name="${name}" style:family="paragraph" style:parent-style-name="${parent}"><style:paragraph-properties fo:text-align="${align === 'center' ? 'center' : 'end'}"/></style:style>`;
       })
       .join('') +
+    '<style:style style:name="DiagramFrame" style:family="graphic"><style:graphic-properties style:vertical-pos="top" style:vertical-rel="baseline" fo:border="none" style:wrap="none"/></style:style>' +
     '<style:style style:name="T_sup" style:family="text"><style:text-properties style:text-position="super 58%"/></style:style>' +
     '<style:style style:name="Tbl" style:family="table"><style:table-properties style:width="17cm" table:align="margins" fo:margin-top="0.1cm" fo:margin-bottom="0.4cm"/></style:style>' +
     '<style:style style:name="Cell" style:family="table-cell"><style:table-cell-properties fo:padding="0.1cm" fo:border="0.5pt solid #deddda"/></style:style>' +
@@ -223,6 +244,7 @@ export function buildOdt(doc: OfficeDoc, language: string): Uint8Array {
     '<manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/>' +
     '<manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/>' +
     '<manifest:file-entry manifest:full-path="meta.xml" manifest:media-type="text/xml"/>' +
+    ctx.images.map((_, i) => `<manifest:file-entry manifest:full-path="Pictures/diagram-${i + 1}.png" manifest:media-type="image/png"/>`).join('') +
     '</manifest:manifest>';
 
   // "mimetype" must be the first entry and stored uncompressed.
@@ -232,5 +254,6 @@ export function buildOdt(doc: OfficeDoc, language: string): Uint8Array {
     'content.xml': strToU8(content),
     'styles.xml': strToU8(styles(language)),
     'meta.xml': strToU8(meta),
+    ...Object.fromEntries(ctx.images.map((png, i) => [`Pictures/diagram-${i + 1}.png`, [png, { level: 0 }] as [Uint8Array, { level: 0 }]])),
   }, { level: 6 });
 }

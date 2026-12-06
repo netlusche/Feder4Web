@@ -1,6 +1,7 @@
 import MarkdownIt from 'markdown-it';
 import footnote from 'markdown-it-footnote';
 import { t } from '../i18n';
+import type { Raster } from '../preview/diagrams';
 
 /**
  * Markdown → a small document model, the common source for the Word (.docx) and
@@ -35,6 +36,8 @@ export type Block =
   | { type: 'list'; ordered: boolean; start: number; items: ListItem[] }
   | { type: 'quote'; blocks: Block[] }
   | { type: 'code'; text: string }
+  /** Mermaid diagram; `image` is filled in before writing (falls back to the code). */
+  | { type: 'diagram'; code: string; image?: Raster }
   | { type: 'table'; align: Align[]; header: Inline[][]; rows: Inline[][][] }
   | { type: 'rule' };
 
@@ -146,6 +149,12 @@ function parseBlocks(tokens: Token[], i: number, stop: string | null, doc: Offic
         continue;
       }
       case 'fence':
+        if (tok.info.trim().split(/\s+/)[0].toLowerCase() === 'mermaid') {
+          blocks.push({ type: 'diagram', code: tok.content.replace(/\n$/, '') });
+          break;
+        }
+        blocks.push({ type: 'code', text: tok.content.replace(/\n$/, '') });
+        break;
       case 'code_block':
         blocks.push({ type: 'code', text: tok.content.replace(/\n$/, '') });
         break;
@@ -226,3 +235,16 @@ export function xml(s: string): string {
 }
 
 export const TASK_BOX = { open: '☐ ', done: '☑ ' } as const;
+
+/**
+ * Printed size of a diagram in cm: its natural size at 96 dpi, scaled down to fit the
+ * text area of an A4 page with 20 mm margins (17 × 23 cm).
+ */
+export function diagramSizeCm(width: number, height: number): { w: number; h: number } {
+  let w = (width / 96) * 2.54;
+  let h = (height / 96) * 2.54;
+  const scale = Math.min(1, 17 / w, 23 / h);
+  w *= scale;
+  h *= scale;
+  return { w, h };
+}

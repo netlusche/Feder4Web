@@ -12,6 +12,7 @@ import { createEditor } from './editor/setup';
 import { formatActions, type ActionId } from './editor/actions';
 import { count, position } from './editor/stats';
 import { renderMarkdown } from './preview/render';
+import { hydrateDiagrams, screenLook } from './preview/diagrams';
 import { ScrollSync } from './preview/scrollsync';
 import { db, newDoc, docTitle, requestPersistence, type Doc } from './library/db';
 import { openFile, readDroppedFile, saveToFile, fileNameFor } from './library/files';
@@ -78,10 +79,18 @@ let previewTimer = 0;
 
 function renderPreview(): void {
   const text = view.state.doc.toString();
+  const previous = [...preview.querySelectorAll<HTMLElement>('.mermaid-block.rendered, .mermaid-block.stale')].map((b) => b.innerHTML);
   preview.innerHTML = text.trim() ? renderMarkdown(text) : `<p class="empty">${t('preview.empty')}</p>`;
-  sync.invalidate();
-  if (typeof layout !== 'undefined' && layout.effective === 'split') sync.syncPreview();
+  const resync = () => {
+    sync.invalidate();
+    if (typeof layout !== 'undefined' && layout.effective === 'split') sync.syncPreview();
+  };
+  resync();
+  void hydrateDiagrams(preview, screenLook(), resync, previous);
 }
+
+// Diagrams follow light and dark mode.
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => renderPreview());
 
 function schedulePreview(): void {
   clearTimeout(previewTimer);
@@ -603,22 +612,22 @@ function showExport(): void {
   intro.textContent = t('export.intro');
   body.append(intro);
   const options = [
-    { label: t('export.pdf'), desc: t('export.pdfDesc'), run: () => exportPdf(view.state.doc.toString(), name) },
+    { label: t('export.pdf'), desc: t('export.pdfDesc'), run: async () => exportPdf(view.state.doc.toString(), name) },
     {
-      label: t('export.docx'), desc: t('export.docxDesc'), run: () => {
-        exportDocx(view.state.doc.toString(), name, fileNameFor(name, 'docx'));
+      label: t('export.docx'), desc: t('export.docxDesc'), run: async () => {
+        await exportDocx(view.state.doc.toString(), name, fileNameFor(name, 'docx'));
         toast(t('export.done', fileNameFor(name, 'docx')));
       },
     },
     {
-      label: t('export.odt'), desc: t('export.odtDesc'), run: () => {
-        exportOdt(view.state.doc.toString(), name, fileNameFor(name, 'odt'));
+      label: t('export.odt'), desc: t('export.odtDesc'), run: async () => {
+        await exportOdt(view.state.doc.toString(), name, fileNameFor(name, 'odt'));
         toast(t('export.done', fileNameFor(name, 'odt')));
       },
     },
     {
-      label: t('export.html'), desc: t('export.htmlDesc'), run: () => {
-        exportHtml(view.state.doc.toString(), name, fileNameFor(name, 'html'));
+      label: t('export.html'), desc: t('export.htmlDesc'), run: async () => {
+        await exportHtml(view.state.doc.toString(), name, fileNameFor(name, 'html'));
         toast(t('export.done', fileNameFor(name, 'html')));
       },
     },
@@ -637,7 +646,7 @@ function showExport(): void {
     b.innerHTML = `<strong>${escape(o.label)}</strong><span>${escape(o.desc)}</span>`;
     b.addEventListener('click', () => {
       dialog.close();
-      void flush().then(o.run);
+      void flush().then(o.run).catch(() => toast(t('export.failed')));
     });
     body.append(b);
   }

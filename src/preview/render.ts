@@ -24,6 +24,15 @@ md.core.ruler.push('source_lines', (state) => {
   }
 });
 
+/** ```mermaid blocks become placeholders; preview/diagrams.ts draws them. */
+const defaultFence = md.renderer.rules.fence!;
+md.renderer.rules.fence = (tokens, idx, options, env, self) => {
+  const token = tokens[idx];
+  if (token.info.trim().split(/\s+/)[0].toLowerCase() !== 'mermaid') return defaultFence(tokens, idx, options, env, self);
+  const line = token.attrGet('data-line');
+  return `<div class="mermaid-block" role="img" aria-label="${md.utils.escapeHtml(t('preview.diagram'))}"${line ? ` data-line="${line}"` : ''}><pre><code>${md.utils.escapeHtml(token.content)}</code></pre></div>\n`;
+};
+
 const REMOTE = /^(https?:)?\/\//i;
 
 /**

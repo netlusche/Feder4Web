@@ -104,6 +104,7 @@ export const en: Messages = {
   'export.htmlDesc': 'Standalone web page with embedded style.',
   'export.md': 'Markdown',
   'export.mdDesc': 'Your original as a .md file, UTF-8.',
+  'export.failed': 'The export failed.',
   'export.done': (name: string) => `Exported “${name}”`,
 
   'dialog.close': 'Close',
@@ -126,6 +127,8 @@ export const en: Messages = {
 
   'about.text': (v: string) => `Feder4Web ${v}. Calm writing in Markdown, as a Progressive Web App. Sibling of Feder (Linux) and Feder4Mac. No telemetry, your texts stay on this device. MIT License.`,
 
+  'preview.diagram': 'Diagram',
+  'preview.diagramError': (msg: string) => `The diagram cannot be drawn: ${msg}`,
   'preview.empty': 'The preview appears here.',
   'preview.remoteImage': (alt: string) => `[Image from the internet: ${alt || 'no description'}]`,
   'preview.localImage': (alt: string) => `[Image: ${alt || 'no description'}]`,

@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Calm writing in Markdown, as a Progressive Web App.</b><br>
-  Live preview, focus mode, Hemingway mode and export to PDF, Word, OpenDocument, HTML and Markdown.<br>
+  Live preview with Mermaid diagrams, focus mode, Hemingway mode and export to PDF, Word, OpenDocument, HTML and Markdown.<br>
   Installable on iPhone, iPad, Mac, Linux and Windows. Works completely offline.
 </p>
 
@@ -87,6 +87,20 @@ In Chrome and Edge an opened file stays linked to its text: **Save as Markdown F
 - **Word (.docx)** and **OpenDocument (.odt):** created right in the app, without pandoc and without internet, with real paragraph styles (headings, quote, code), lists, tables, links and real footnotes. A4 with 20 mm margins.
 - **HTML:** standalone page with embedded style
 - **Markdown:** your original as `.md`
+
+### 📊 Diagrams with Mermaid
+Code blocks in the `mermaid` language become diagrams: flowcharts, sequence, class, state and ER diagrams, Gantt, pie charts, mind maps and more ([Mermaid syntax](https://mermaid.js.org/intro/)).
+
+````markdown
+```mermaid
+flowchart LR
+  Idea --> Draft --> Text
+```
+````
+
+- The preview draws them live, matching light and dark mode. Errors in the diagram code show up as a calm note in place.
+- **PDF and HTML** contain the diagrams as vector graphics, **Word and OpenDocument** as pictures.
+- Mermaid is loaded only when a text contains diagrams, and works offline. Diagram code cannot run scripts.
 
 ### 🌍 Two languages
 English and German, following the system language, switchable in the menu. The switch takes effect at once, without reloading.
@@ -213,6 +227,7 @@ The three apps share no code, but these contents:
 | App icon | `io.github.netlusche.Feder.svg` | `design/AppIcon.svg` | `design/icon.svg`, `icon-maskable.svg` | same motif, plus a maskable variant |
 | Terms | `po/de.po` | `Localizable.xcstrings` | `src/i18n/de.ts` | adopted, web texts added |
 | Shortcuts | Ctrl | ⌘ | ⌘ or Ctrl | as in Feder4Mac |
+| Mermaid diagrams | – | – | `src/preview/diagrams.ts` | Feder4Web only; Feder and Feder4Mac show the code |
 
 ## Project structure
 
@@ -238,6 +253,8 @@ design/, tools/            icon sources and icon script
 **Export**
 - **Word and OpenDocument without pandoc:** Feder4Web writes the files itself, leaner than pandoc in Feder and Feder4Mac. Code blocks have no syntax colours, HTML inside Markdown is left out, there are no formulas. Feder4Web does not insert a table of contents; thanks to real heading styles, Word or LibreOffice can add one in a click. Fonts: Calibri and Consolas (LibreOffice substitutes metric-compatible fonts if needed).
 - **Images:** images with a relative path (`![](image.png)`) and images from the internet appear only as their alt text in the preview, PDF, Word and OpenDocument. A web app has no access to the file's folder, and Feder4Web deliberately does not load images from the internet. Embedded `data:` images are shown in the preview.
+- **Diagrams in Word and OpenDocument** are pictures (PNG), not editable graphics. A few diagram types, such as *User Journey*, cannot be turned into a picture in the browser; they appear there as Mermaid code. The preview, PDF and HTML show all types. Feder and Feder4Mac show Mermaid blocks as plain code.
+- **Storage:** for diagrams Feder4Web downloads about 2 MB (compressed) once on first start, so they also work offline.
 - **PDF** is made through the browser's print dialog. Turn off the browser's headers and footers (date, address) there under “More settings”.
 - **iPhone and iPad:** exported files open via the share sheet or go to the Files app, not to a downloads folder.
 

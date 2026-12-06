@@ -44,10 +44,16 @@
 .preview .footnotes, .preview .footnotes-sep + section { font-size: .9em; color: var(--pv-muted); }
 .preview .footnote-ref a, .preview .footnote-backref { border: 0; }
 .preview .empty { color: var(--pv-muted); text-align: center; margin-top: 30vh; font-style: italic; }
+.preview .mermaid-block { margin: 0 0 1em; text-align: center; overflow-x: auto; }
+.preview .mermaid-block svg { max-width: 100%; height: auto; }
+.preview .mermaid-block:not(.rendered):not(.failed) pre { opacity: .55; text-align: left; }
+.preview .mermaid-block.stale { opacity: .6; transition: opacity .2s; }
+.preview .mermaid-block.failed { text-align: left; }
+.preview .mermaid-error { margin: 0 0 .4em; color: var(--pv-muted); font-size: .9em; font-style: italic; }
 .preview .image-placeholder { color: var(--pv-muted); font-style: italic; }
 @media print {
   .preview { font-size: 11pt; max-width: none; padding: 0; color: #1e1e1e; }
   .preview h2 { break-after: avoid; }
-  .preview pre, .preview blockquote, .preview table, .preview img { break-inside: avoid; }
+  .preview pre, .preview blockquote, .preview table, .preview img, .preview .mermaid-block { break-inside: avoid; }
   .preview a { border: 0; }
 }

@@ -103,6 +103,7 @@ export const de = {
   'export.htmlDesc': 'Eigenständige Webseite mit eingebettetem Stil.',
   'export.md': 'Markdown',
   'export.mdDesc': 'Dein Original als .md-Datei, UTF-8.',
+  'export.failed': 'Der Export ist fehlgeschlagen.',
   'export.done': (name: string) => `„${name}“ exportiert`,
 
   'dialog.close': 'Schließen',
@@ -125,6 +126,8 @@ export const de = {
 
   'about.text': (v: string) => `Feder4Web ${v}. Ruhig schreiben in Markdown, als Progressive Web App. Geschwister von Feder (Linux) und Feder4Mac. Ohne Telemetrie, deine Texte bleiben auf diesem Gerät. MIT-Lizenz.`,
 
+  'preview.diagram': 'Diagramm',
+  'preview.diagramError': (msg: string) => `Das Diagramm lässt sich nicht zeichnen: ${msg}`,
   'preview.empty': 'Hier erscheint die Vorschau.',
   'preview.remoteImage': (alt: string) => `[Bild aus dem Internet: ${alt || 'ohne Beschreibung'}]`,
   'preview.localImage': (alt: string) => `[Bild: ${alt || 'ohne Beschreibung'}]`,

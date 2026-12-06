@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 – unveröffentlicht
+
+- Mermaid-Diagramme: Codeblöcke mit der Sprache `mermaid` werden in der Vorschau zu Diagrammen (hell und dunkel), im PDF- und HTML-Export als Vektorgrafik, in Word und OpenDocument als Bild. Fehler im Diagrammcode erscheinen als Hinweis. Mermaid wird nur bei Bedarf geladen und ist offline verfügbar (neue Abhängigkeit: mermaid).
+
 ## 1.0.0 – 2026-11-29
 
 Erste Version von Feder4Web, der Progressive Web App zu Feder (Linux) und Feder4Mac.

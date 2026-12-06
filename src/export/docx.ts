@@ -1,5 +1,6 @@
 import { zipSync, strToU8 } from 'fflate';
-import { TASK_BOX, xml, type Block, type Inline, type OfficeDoc, type Align } from './office';
+import { t } from '../i18n';
+import { TASK_BOX, xml, diagramSizeCm, type Block, type Inline, type OfficeDoc, type Align } from './office';
 
 /**
  * Word (.docx, Office Open XML) from the document model.
@@ -10,7 +11,10 @@ import { TASK_BOX, xml, type Block, type Inline, type OfficeDoc, type Align } fr
 
 const W_NS =
   'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
-  'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+  'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" ' +
+  'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ' +
+  'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"';
 const TEXT_WIDTH = 11906 - 2 * 1134; // A4 width minus margins, in twips
 
 interface Ctx {
@@ -18,6 +22,29 @@ interface Ctx {
   nums: { id: number; abstract: number; start: number; level: number }[];
   usedNotes: Set<number>;
   notes: Set<number>;
+  /** Diagram pictures in word/media/. */
+  images: Uint8Array[];
+}
+
+const EMU_PER_CM = 360000;
+
+/** An inline picture (DrawingML) for a diagram, centred in its own paragraph. */
+function picture(png: Uint8Array, width: number, height: number, ctx: Ctx, label: string): string {
+  ctx.images.push(png);
+  const n = ctx.images.length;
+  const size = diagramSizeCm(width, height);
+  const cx = Math.round(size.w * EMU_PER_CM);
+  const cy = Math.round(size.h * EMU_PER_CM);
+  return (
+    '<w:p><w:pPr><w:pStyle w:val="Diagram"/></w:pPr><w:r><w:drawing>' +
+    `<wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/>` +
+    `<wp:docPr id="${n}" name="${xml(label)} ${n}" descr="${xml(label)}"/>` +
+    '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic>' +
+    `<pic:nvPicPr><pic:cNvPr id="${n}" name="diagram-${n}.png"/><pic:cNvPicPr/></pic:nvPicPr>` +
+    `<pic:blipFill><a:blip r:embed="rIdImg${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>` +
+    `<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>` +
+    '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>'
+  );
 }
 
 function run(span: Inline, ctx: Ctx): string {
@@ -104,6 +131,14 @@ function blocks(list: Block[], ctx: Ctx, where: Where): string {
       case 'quote':
         out += blocks(block.blocks, ctx, { ...where, quote: true, numPr: undefined, prefix: undefined });
         break;
+      case 'diagram':
+        // Pictures live in document.xml only; inside footnotes a diagram stays its source code.
+        if (block.image && !where.footnote) {
+          out += picture(block.image.png, block.image.width, block.image.height, ctx, t('preview.diagram'));
+          break;
+        }
+        out += blocks([{ type: 'code', text: block.code }], ctx, where);
+        break;
       case 'code': {
         const lines = block.text.split('\n').map((line) =>
           line
@@ -165,6 +200,7 @@ ${[1, 2, 3, 4, 5, 6]
 <w:rPr><w:rFonts w:ascii="Consolas" w:hAnsi="Consolas" w:cs="Consolas"/><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr></w:style>
 <w:style w:type="character" w:customStyle="1" w:styleId="VerbatimChar"><w:name w:val="Verbatim Char"/><w:rPr><w:rFonts w:ascii="Consolas" w:hAnsi="Consolas" w:cs="Consolas"/><w:sz w:val="20"/><w:shd w:val="clear" w:color="auto" w:fill="F6F5F4"/></w:rPr></w:style>
 <w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:uiPriority w:val="99"/><w:rPr><w:color w:val="1C71D8"/><w:u w:val="single"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="Diagram"><w:name w:val="Diagram"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="120" w:after="240" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:customStyle="1" w:styleId="HorizontalRule"><w:name w:val="Horizontal Rule"/><w:basedOn w:val="Normal"/><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="DEDDDA"/></w:pBdr><w:spacing w:before="120" w:after="240"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:customStyle="1" w:styleId="TableContents"><w:name w:val="Table Contents"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="40" w:after="40"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:customStyle="1" w:styleId="TableHeading"><w:name w:val="Table Heading"/><w:basedOn w:val="TableContents"/><w:rPr><w:b/><w:bCs/></w:rPr></w:style>
@@ -205,7 +241,7 @@ function numbering(nums: Ctx['nums']): string {
 }
 
 export function buildDocx(doc: OfficeDoc, language: string): Uint8Array {
-  const ctx: Ctx = { rels: [], nums: [], usedNotes: new Set(), notes: new Set(doc.footnotes.keys()) };
+  const ctx: Ctx = { rels: [], nums: [], usedNotes: new Set(), notes: new Set(doc.footnotes.keys()), images: [] };
   const body = blocks(doc.blocks, ctx, { quote: false, depth: -1 });
   // Every part has its own relationships: links in footnotes are listed in footnotes.xml.rels.
   const bodyLinks = ctx.rels;
@@ -253,6 +289,9 @@ export function buildDocx(doc: OfficeDoc, language: string): Uint8Array {
     '<Relationship Id="rIdFootnotes" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes" Target="footnotes.xml"/>' +
     '<Relationship Id="rIdSettings" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>' +
     linkRels(bodyLinks) +
+    ctx.images
+      .map((_, i) => `<Relationship Id="rIdImg${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/diagram-${i + 1}.png"/>`)
+      .join('') +
     '</Relationships>';
 
   const now = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
@@ -268,6 +307,7 @@ export function buildDocx(doc: OfficeDoc, language: string): Uint8Array {
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
       '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
       '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Default Extension="png" ContentType="image/png"/>' +
       '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
       '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
       '<Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>' +
@@ -296,5 +336,8 @@ export function buildDocx(doc: OfficeDoc, language: string): Uint8Array {
   }
   const zipped: Record<string, Uint8Array> = {};
   for (const [name, content] of Object.entries(files)) zipped[name] = strToU8(content);
+  ctx.images.forEach((png, i) => {
+    zipped[`word/media/diagram-${i + 1}.png`] = png;
+  });
   return zipSync(zipped, { level: 6 });
 }

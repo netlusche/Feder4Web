@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Ruhig schreiben in Markdown, als Progressive Web App.</b><br>
-  Live-Vorschau, Fokus-Modus, Hemingway-Modus und Export nach PDF, Word, OpenDocument, HTML und Markdown.<br>
+  Live-Vorschau mit Mermaid-Diagrammen, Fokus-Modus, Hemingway-Modus und Export nach PDF, Word, OpenDocument, HTML und Markdown.<br>
   Installierbar auf iPhone, iPad, Mac, Linux und Windows. Funktioniert vollständig offline.
 </p>
 
@@ -87,6 +87,20 @@ In Chrome und Edge bleibt eine geöffnete Datei mit dem Text verknüpft: **Als M
 - **Word (.docx)** und **OpenDocument (.odt):** direkt in der App erzeugt, ohne pandoc und ohne Internet, mit echten Formatvorlagen (Überschriften, Zitat, Code), Listen, Tabellen, Links und echten Fußnoten. A4 mit 20 mm Rand.
 - **HTML:** eigenständige Seite mit eingebettetem Stil
 - **Markdown:** dein Original als `.md`
+
+### 📊 Diagramme mit Mermaid
+Codeblöcke mit der Sprache `mermaid` werden zu Diagrammen: Ablaufdiagramme, Sequenz-, Klassen-, Zustands- und ER-Diagramme, Gantt, Kreisdiagramme, Mindmaps und mehr ([Mermaid-Syntax](https://mermaid.js.org/intro/)).
+
+````markdown
+```mermaid
+flowchart LR
+  Idee --> Entwurf --> Text
+```
+````
+
+- Die Vorschau zeichnet sie live, passend zu Hell- und Dunkelmodus. Fehler im Diagrammcode zeigt sie als ruhigen Hinweis an der Stelle.
+- **PDF und HTML** enthalten die Diagramme als Vektorgrafik, **Word und OpenDocument** als Bild.
+- Mermaid wird nur geladen, wenn ein Text Diagramme enthält, und funktioniert auch offline. Diagrammcode kann keine Skripte ausführen.
 
 ### 🌍 Zwei Sprachen
 Deutsch und Englisch, nach Systemsprache, umschaltbar im Menü. Der Wechsel greift sofort, ohne Neuladen.
@@ -213,6 +227,7 @@ Die drei Apps teilen sich keinen Code, aber diese Inhalte:
 | App-Icon | `io.github.netlusche.Feder.svg` | `design/AppIcon.svg` | `design/icon.svg`, `icon-maskable.svg` | gleiches Motiv, zusätzlich eine maskable-Variante |
 | Begriffe | `po/de.po` | `Localizable.xcstrings` | `src/i18n/de.ts` | übernommen, Web-eigene Texte ergänzt |
 | Kürzel | Strg | ⌘ | ⌘ bzw. Strg | wie Feder4Mac |
+| Mermaid-Diagramme | – | – | `src/preview/diagrams.ts` | nur in Feder4Web; Feder und Feder4Mac zeigen den Code |
 
 ## Projektstruktur
 
@@ -238,6 +253,8 @@ design/, tools/            Icon-Quellen und Icon-Skript
 **Export**
 - **Word und OpenDocument ohne pandoc:** Feder4Web schreibt die Dateien selbst, schlanker als pandoc in Feder und Feder4Mac. Codeblöcke haben keine Syntaxfarben, HTML im Markdown wird weggelassen, Formeln gibt es nicht. Ein Inhaltsverzeichnis fügt Feder4Web nicht ein; dank echter Überschriften-Formatvorlagen kann Word oder LibreOffice es aber mit einem Klick erzeugen. Schriften: Calibri und Consolas (LibreOffice ersetzt sie, falls nötig, durch gleich breite Schriften).
 - **Bilder:** Bilder mit relativem Pfad (`![](bild.png)`) und Bilder aus dem Internet erscheinen in Vorschau, PDF, Word und OpenDocument nur als Alternativtext. Eine Web-App hat keinen Zugriff auf den Ordner der Datei, und Bilder aus dem Netz lädt Feder4Web bewusst nicht. Eingebettete `data:`-Bilder zeigt die Vorschau an.
+- **Diagramme in Word und OpenDocument** sind Bilder (PNG), keine bearbeitbaren Grafiken. Einzelne Diagrammtypen, etwa *User Journey*, lassen sich im Browser nicht in ein Bild umwandeln; sie stehen dort als Mermaid-Code. In Vorschau, PDF und HTML erscheinen alle Typen. Feder und Feder4Mac zeigen Mermaid-Blöcke als normalen Code.
+- **Speicherbedarf:** Für Diagramme lädt Feder4Web beim ersten Start einmalig etwa 2 MB (komprimiert) zusätzlich, damit sie auch offline funktionieren.
 - **PDF** entsteht über den Druckdialog des Browsers. Kopf- und Fußzeilen des Browsers (Datum, Adresse) schaltest du dort unter „Weitere Einstellungen“ ab.
 - **iPhone und iPad:** Exportierte Dateien öffnen sich über das Teilen-Menü oder landen in der Dateien-App, nicht in einem Download-Ordner.
 

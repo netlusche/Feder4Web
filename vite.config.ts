@@ -56,7 +56,7 @@ export default defineConfig({
     target: 'es2022',
     assetsInlineLimit: 0,
     // CodeMirror's Markdown mode brings HTML/CSS/JS parsers for embedded code; cached once by the service worker.
-    chunkSizeWarningLimit: 900,
+    chunkSizeWarningLimit: 1600, // Mermaid's lazily loaded layout engine (ELK) is ~1.5 MB
   },
   plugins: [serviceWorker()],
 });

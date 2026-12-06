@@ -32,6 +32,15 @@ Listen setzen sich beim Drücken von Enter automatisch fort:
 - Erster Gedanke
 - Zweiter Gedanke
 
+## Diagramme
+
+Codeblöcke mit der Sprache `mermaid` werden zu Diagrammen, in der Vorschau und im Export:
+
+```mermaid
+flowchart LR
+  Idee --> Entwurf --> Text
+```
+
 ## Als App installieren
 
 - **iPhone und iPad:** in Safari auf *Teilen* tippen, dann *Zum Home-Bildschirm*.

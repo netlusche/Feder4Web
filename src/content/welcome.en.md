@@ -32,6 +32,15 @@ Lists continue automatically when you press Enter:
 - First thought
 - Second thought
 
+## Diagrams
+
+Code blocks in the `mermaid` language become diagrams, in the preview and in exports:
+
+```mermaid
+flowchart LR
+  Idea --> Draft --> Text
+```
+
 ## Install as an app
 
 - **iPhone and iPad:** in Safari tap *Share*, then *Add to Home Screen*.
