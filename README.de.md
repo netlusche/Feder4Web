@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 1.0.0" src="https://img.shields.io/badge/Version-1.0.0-2ec27e">
+  <img alt="Version 1.1.0" src="https://img.shields.io/badge/Version-1.1.0-2ec27e">
   <img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-3584e4">
   <img alt="Progressive Web App" src="https://img.shields.io/badge/PWA-offline%20%7C%20installierbar-5a0fc8">
   <img alt="Responsive" src="https://img.shields.io/badge/Responsive-320%20px%20bis%20Vollbild-555">
@@ -140,7 +140,7 @@ Feder4Web zeigt dir diese Anleitung auch selbst: im Menü oben rechts unter **Al
 
 Feder4Web braucht keinen Server-Code, nur statische Dateien und **HTTPS**. Alle Pfade sind relativ. Dasselbe Build läuft deshalb unverändert in jedem Unterverzeichnis, etwa `example.com/feder4web/` oder `example.org/schreiben/`, zum Beispiel auf einem Webspace bei Strato, und genauso auf einer Domain-Wurzel.
 
-1. Lade `Feder4Web-1.0.0.zip` von der [Release-Seite](https://github.com/netlusche/Feder4Web/releases) herunter und entpacke es. Du erhältst einen Ordner `feder4web`.
+1. Lade `Feder4Web-1.1.0.zip` von der [Release-Seite](https://github.com/netlusche/Feder4Web/releases) herunter und entpacke es. Du erhältst einen Ordner `feder4web`.
 2. Lade diesen Ordner per SFTP/FTP auf deinen Webspace, z. B. nach `htdocs/feder4web/`. Den Namen darfst du frei wählen, auch einen anderen Ort. Die mitgelieferte `.htaccess` gehört dazu: Sie ist eine versteckte Datei, im Finder mit ⇧⌘. sichtbar, im FTP-Programm ggf. „versteckte Dateien anzeigen“ einschalten.
 3. Im Browser `https://deine-domain.de/feder4web/` öffnen. Fertig.
 

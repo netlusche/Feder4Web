@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 1.0.0" src="https://img.shields.io/badge/Version-1.0.0-2ec27e">
+  <img alt="Version 1.1.0" src="https://img.shields.io/badge/Version-1.1.0-2ec27e">
   <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-3584e4">
   <img alt="Progressive Web App" src="https://img.shields.io/badge/PWA-offline%20%7C%20installable-5a0fc8">
   <img alt="Responsive" src="https://img.shields.io/badge/Responsive-320%20px%20to%20full%20screen-555">
@@ -140,7 +140,7 @@ Feder4Web also shows these steps itself, matched to your device: menu at the top
 
 Feder4Web needs no server code, only static files and **HTTPS**. All paths are relative, so the same build runs unchanged in any sub-directory, for example `example.com/feder4web/`, or at a domain root.
 
-1. Download `Feder4Web-1.0.0.zip` from the [releases page](https://github.com/netlusche/Feder4Web/releases) and unzip it. You get a folder `feder4web`.
+1. Download `Feder4Web-1.1.0.zip` from the [releases page](https://github.com/netlusche/Feder4Web/releases) and unzip it. You get a folder `feder4web`.
 2. Upload this folder by SFTP/FTP to your web space, e.g. to `htdocs/feder4web/`. Any name and location will do. Include the `.htaccess`: it is a hidden file (⇧⌘. shows it in the Finder; in your FTP client you may need to turn on “show hidden files”).
 3. Open `https://example.com/feder4web/`. Done.
 

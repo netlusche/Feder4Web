@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 – unveröffentlicht
+## 1.1.0 – 2026-12-06
 
 - Mermaid-Diagramme: Codeblöcke mit der Sprache `mermaid` werden in der Vorschau zu Diagrammen (hell und dunkel), im PDF- und HTML-Export als Vektorgrafik, in Word und OpenDocument als Bild. Fehler im Diagrammcode erscheinen als Hinweis. Mermaid wird nur bei Bedarf geladen und ist offline verfügbar (neue Abhängigkeit: mermaid).
 
