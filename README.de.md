@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 1.1.0" src="https://img.shields.io/badge/Version-1.1.0-2ec27e">
+  <img alt="Version 1.3.0" src="https://img.shields.io/badge/Version-1.3.0-2ec27e">
   <img alt="Lizenz MIT" src="https://img.shields.io/badge/Lizenz-MIT-3584e4">
   <img alt="Progressive Web App" src="https://img.shields.io/badge/PWA-offline%20%7C%20installierbar-5a0fc8">
   <img alt="Responsive" src="https://img.shields.io/badge/Responsive-320%20px%20bis%20Vollbild-555">
@@ -45,6 +45,8 @@ Feder4Web ist die Web-Version von [Feder](https://github.com/netlusche/Feder) (L
 - [Projektstruktur](#projektstruktur)
 - [Bekannte Grenzen](#bekannte-grenzen)
 - [Prüfliste](#prüfliste)
+- [Versionen](#versionen)
+- [Roadmap](#roadmap)
 - [Lizenz](#lizenz)
 
 ## Features
@@ -59,7 +61,7 @@ Feder4Web ist die Web-Version von [Feder](https://github.com/netlusche/Feder) (L
 Unten links in drei Gruppen, jeder Knopf zeigt sein Kürzel als Tooltip:
 - **Text:** fett, kursiv, durchgestrichen, Inline-Code
 - **Struktur:** Überschrift 1 bis 3, Aufzählung, nummerierte Liste, Aufgabenliste, Zitat
-- **Einfügen:** Link, Bild, Tabelle, Codeblock
+- **Einfügen:** Link, Bild, Tabelle, Codeblock, Mermaid-Diagramm
 
 Wird es eng, wandern Gruppen hinter den Knopf **+**. Listen und Zitate gelten für alle markierten Zeilen und lassen sich durch erneutes Tippen wieder entfernen.
 
@@ -80,7 +82,18 @@ Löschen, Ausschneiden, Überschreiben einer Auswahl, Verschieben per Drag & Dro
 ### 📚 Bibliothek
 Alle Texte werden automatisch gesichert und erscheinen in der Bibliothek: breit als Seitenleiste, mittel als einblendbares Panel, auf dem iPhone als eigene Seite. Markdown-Dateien kannst du öffnen oder ins Fenster ziehen.
 
-In Chrome und Edge bleibt eine geöffnete Datei mit dem Text verknüpft: **Als Markdown-Datei sichern** schreibt direkt zurück in dieselbe Datei. Safari und iOS laden die Datei stattdessen herunter.
+In Chrome und Edge bleibt eine geöffnete Datei mit dem Text verknüpft: **Als Markdown-Datei sichern** schreibt direkt zurück in dieselbe Datei. Danach sichert Feder4Web sie auch **automatisch**, zwei Sekunden nachdem du aufhörst zu tippen (in den Einstellungen abschaltbar). Safari und iOS laden die Datei stattdessen herunter.
+
+Beim nächsten Start öffnet Feder4Web den Text, an dem du zuletzt geschrieben hast, mit dem Cursor an derselben Stelle.
+
+### ⚙️ Einstellungen und Schreibziel
+**Einstellungen** im Menü (⌘, bzw. Strg+,): Sprache, Schreibziel und automatisches Sichern verknüpfter Dateien.
+
+Das **Schreibziel** ist standardmäßig aus:
+- Ziel in Wörtern, 1.000, wenn du nichts anderes einstellst
+- Anzeige wie **„420 / 1.000 Wörter“** mit schmalem Fortschrittsbalken neben der Statistik: gedecktes Rot, ab 50 % Gelb, Grün bei erreichtem Ziel
+- Gezählt wird das **ganze Dokument** oder nur, was du **in dieser Sitzung** geschrieben hast (seit dem Öffnen des Textes, nie unter null)
+- Ein kurzer Hinweis, wenn du das Ziel erreichst, mehr nicht
 
 ### 📤 Export
 - **PDF:** A4 mit 20 mm Rand, gesetzt wie die Vorschau, über den Druckdialog („Als PDF sichern“)
@@ -98,12 +111,14 @@ flowchart LR
 ```
 ````
 
-- Die Vorschau zeichnet sie live, passend zu Hell- und Dunkelmodus. Fehler im Diagrammcode zeigt sie als ruhigen Hinweis an der Stelle.
+- Der **Diagramm-Knopf** (⇧⌘M bzw. Strg+Umschalt+M) fügt ein kleines Beispiel ein oder macht aus dem markierten Text einen Diagrammblock. Auch die pandoc-Schreibweise ```` ```{.mermaid} ```` funktioniert.
+- Die Vorschau zeichnet sie live, passend zu Hell- und Dunkelmodus, Kreisdiagramme in der GNOME-Farbpalette.
+- **Ruhig beim Tippen:** Solange ein Diagramm unvollständig ist, bleibt die letzte funktionierende Fassung verblasst stehen, darunter die Fehlermeldung von Mermaid.
 - **PDF und HTML** enthalten die Diagramme als Vektorgrafik, **Word und OpenDocument** als Bild.
 - Mermaid wird nur geladen, wenn ein Text Diagramme enthält, und funktioniert auch offline. Diagrammcode kann keine Skripte ausführen.
 
 ### 🌍 Zwei Sprachen
-Deutsch und Englisch, nach Systemsprache, umschaltbar im Menü. Der Wechsel greift sofort, ohne Neuladen.
+Deutsch und Englisch, nach Systemsprache, umschaltbar in den **Einstellungen**. Der Wechsel greift sofort, ohne Neuladen.
 
 ### 👋 Einführung
 Beim ersten Start öffnet Feder4Web die Einführung als Text in der Bibliothek, wie Feder und Feder4Mac. Über **⋯ → Einführung anzeigen** kommt sie jederzeit wieder; hast du sie bearbeitet oder gelöscht, gibt es eine frische Kopie.
@@ -121,6 +136,8 @@ Beim ersten Start öffnet Feder4Web die Einführung als Text in der Bibliothek, 
 | <img src="docs/screenshots/de/editor-dark.png" alt="Dunkelmodus" width="420"> | <img src="docs/screenshots/de/focus-dark.png" alt="Fokus-Modus" width="420"> |
 | **iPad quer** | **iPhone: Editor und Vorschau** |
 | <img src="docs/screenshots/de/ipad-landscape.png" alt="iPad im Querformat" width="420"> | <img src="docs/screenshots/de/iphone-editor.png" alt="iPhone Editor" width="140"> <img src="docs/screenshots/de/iphone-preview.png" alt="iPhone Vorschau" width="140"> |
+| **Mermaid-Diagramme** | **Diagramme im Dunkelmodus** |
+| <img src="docs/screenshots/de/diagrams-light.png" alt="Flussdiagramm und Kreisdiagramm in der Vorschau" width="420"> | <img src="docs/screenshots/de/diagrams-dark.png" alt="Diagramme im Dunkelmodus" width="420"> |
 
 ## Installation als App
 
@@ -140,7 +157,7 @@ Feder4Web zeigt dir diese Anleitung auch selbst: im Menü oben rechts unter **Al
 
 Feder4Web braucht keinen Server-Code, nur statische Dateien und **HTTPS**. Alle Pfade sind relativ. Dasselbe Build läuft deshalb unverändert in jedem Unterverzeichnis, etwa `example.com/feder4web/` oder `example.org/schreiben/`, zum Beispiel auf einem Webspace bei Strato, und genauso auf einer Domain-Wurzel.
 
-1. Lade `Feder4Web-1.1.0.zip` von der [Release-Seite](https://github.com/netlusche/Feder4Web/releases) herunter und entpacke es. Du erhältst einen Ordner `feder4web`.
+1. Lade `Feder4Web-1.3.0.zip` von der [Release-Seite](https://github.com/netlusche/Feder4Web/releases) herunter und entpacke es. Du erhältst einen Ordner `feder4web`.
 2. Lade diesen Ordner per SFTP/FTP auf deinen Webspace, z. B. nach `htdocs/feder4web/`. Den Namen darfst du frei wählen, auch einen anderen Ort. Die mitgelieferte `.htaccess` gehört dazu: Sie ist eine versteckte Datei, im Finder mit ⇧⌘. sichtbar, im FTP-Programm ggf. „versteckte Dateien anzeigen“ einschalten.
 3. Im Browser `https://deine-domain.de/feder4web/` öffnen. Fertig.
 
@@ -197,7 +214,7 @@ Auf Apple-Geräten mit ⌘, sonst mit Strg.
 | Aufzählung / Nummerierte Liste / Aufgabenliste | ⇧⌘L / ⇧⌘N / ⇧⌘O |
 | Zitat | ⌘' |
 | Link / Bild / Tabelle | ⌘K / ⇧⌘I / ⇧⌘T |
-| Codeblock | ⌥⌘C |
+| Codeblock / Mermaid-Diagramm | ⌥⌘C / ⇧⌘M |
 | Ansicht wechseln | ⌥⌘P |
 | Fokus-Modus | ⌘D |
 | Hemingway-Modus | ⇧⌘H |
@@ -205,8 +222,9 @@ Auf Apple-Geräten mit ⌘, sonst mit Strg.
 | Datei öffnen / als Datei sichern | ⌘O / ⌘S |
 | Suchen | ⌘F |
 | Schrift größer / kleiner / normal | ⌘+ / ⌘− / ⌘0 |
+| Einstellungen | ⌘, |
 
-Im Browser-Tab belegt der Browser einige Kürzel selbst (z. B. ⌘1–3, ⇧⌘N, ⇧⌘T in Chrome). In der installierten App sind die meisten frei. Jede Funktion erreichst du außerdem über die Leiste oder das Menü, auch auf dem iPhone ohne Tastatur.
+Im Browser-Tab belegt der Browser einige Kürzel selbst (z. B. ⌘1–3, ⇧⌘N, ⇧⌘T und ⇧⌘M in Chrome). In der installierten App sind die meisten frei. Jede Funktion erreichst du außerdem über die Leiste oder das Menü, auch auf dem iPhone ohne Tastatur.
 
 ## Deine Daten
 
@@ -223,11 +241,14 @@ Die drei Apps teilen sich keinen Code, aber diese Inhalte:
 | Inhalt | Feder (Linux) | Feder4Mac | Feder4Web | Stand |
 |---|---|---|---|---|
 | Vorschau-Stil | `data/preview.css` | `Resources/preview.css` | `src/styles/preview.css` | gleiche Werte, auf `.preview` begrenzt, Linkfarbe für Kontrast etwas dunkler |
-| Einführung | `data/welcome.*.md` | `Resources/welcome.*.md` | `src/content/welcome.*.md` | übernommen, ergänzt um Bibliothek, Offline und Installation |
+| Einführung | `data/welcome.*.md` | `Resources/welcome.*.md` | `src/content/welcome.*.md` | übernommen, Diagramm-Abschnitt wortgleich mit Feder; ergänzt um Bibliothek, Offline, Einstellungen und Installation |
 | App-Icon | `io.github.netlusche.Feder.svg` | `design/AppIcon.svg` | `design/icon.svg`, `icon-maskable.svg` | gleiches Motiv, zusätzlich eine maskable-Variante |
 | Begriffe | `po/de.po` | `Localizable.xcstrings` | `src/i18n/de.ts` | übernommen, Web-eigene Texte ergänzt |
 | Kürzel | Strg | ⌘ | ⌘ bzw. Strg | wie Feder4Mac |
-| Mermaid-Diagramme | – | – | `src/preview/diagrams.ts` | nur in Feder4Web; Feder und Feder4Mac zeigen den Code |
+| Mermaid | `data/mermaid/` | `Resources/mermaid.min.js` | npm-Paket `mermaid` | dieselbe Version (12.4.1), gleiche Farben für Kreisdiagramme |
+| Versionsnummer | 1.3.0 | 1.3.0 | 1.3.0 | gleiche Nummer, gleicher Funktionsumfang (siehe [Versionen](#versionen)) |
+| Zuletzt geöffnet | Hauptmenü | macOS | Bibliothek | Feder4Web hat statt der Liste die Bibliothek |
+| Automatisch sichern | in die Datei | macOS | immer in die Bibliothek, zusätzlich in verknüpfte Dateien (Chrome/Edge) | |
 
 ## Projektstruktur
 
@@ -253,13 +274,13 @@ design/, tools/            Icon-Quellen und Icon-Skript
 **Export**
 - **Word und OpenDocument ohne pandoc:** Feder4Web schreibt die Dateien selbst, schlanker als pandoc in Feder und Feder4Mac. Codeblöcke haben keine Syntaxfarben, HTML im Markdown wird weggelassen, Formeln gibt es nicht. Ein Inhaltsverzeichnis fügt Feder4Web nicht ein; dank echter Überschriften-Formatvorlagen kann Word oder LibreOffice es aber mit einem Klick erzeugen. Schriften: Calibri und Consolas (LibreOffice ersetzt sie, falls nötig, durch gleich breite Schriften).
 - **Bilder:** Bilder mit relativem Pfad (`![](bild.png)`) und Bilder aus dem Internet erscheinen in Vorschau, PDF, Word und OpenDocument nur als Alternativtext. Eine Web-App hat keinen Zugriff auf den Ordner der Datei, und Bilder aus dem Netz lädt Feder4Web bewusst nicht. Eingebettete `data:`-Bilder zeigt die Vorschau an.
-- **Diagramme in Word und OpenDocument** sind Bilder (PNG), keine bearbeitbaren Grafiken. Einzelne Diagrammtypen, etwa *User Journey*, lassen sich im Browser nicht in ein Bild umwandeln; sie stehen dort als Mermaid-Code. In Vorschau, PDF und HTML erscheinen alle Typen. Feder und Feder4Mac zeigen Mermaid-Blöcke als normalen Code.
+- **Diagramme in Word und OpenDocument** sind Bilder (PNG), keine bearbeitbaren Grafiken. Einzelne Diagrammtypen, etwa *User Journey*, lassen sich im Browser nicht in ein Bild umwandeln; sie stehen dort als Mermaid-Code. In Vorschau, PDF und HTML erscheinen alle Typen.
 - **Speicherbedarf:** Für Diagramme lädt Feder4Web beim ersten Start einmalig etwa 2 MB (komprimiert) zusätzlich, damit sie auch offline funktionieren.
 - **PDF** entsteht über den Druckdialog des Browsers. Kopf- und Fußzeilen des Browsers (Datum, Adresse) schaltest du dort unter „Weitere Einstellungen“ ab.
 - **iPhone und iPad:** Exportierte Dateien öffnen sich über das Teilen-Menü oder landen in der Dateien-App, nicht in einem Download-Ordner.
 
 **Dateien und Daten**
-- **Direkt in eine geöffnete Datei zurückschreiben** geht nur in Chrome und Edge. Safari und iOS laden eine Kopie herunter.
+- **Direkt in eine geöffnete Datei zurückschreiben** geht nur in Chrome und Edge. Safari und iOS laden eine Kopie herunter. Das **automatische Sichern in die Datei** braucht die Schreiberlaubnis des Browsers; nach einem Neustart des Browsers fragt er erst wieder, wenn du einmal ⌘S drückst. Bis dahin sichert Feder4Web nur in die Bibliothek.
 - Die Bibliothek gilt **pro Browser und Gerät**; es gibt keine Synchronisation. Zwei Feder4Web-Kopien unter derselben Domain teilen sich eine Bibliothek.
 - Safari löscht die Daten nicht installierter Web-Apps nach etwa **7 Tagen ohne Besuch**. Installierte Apps sind davon nicht betroffen.
 
@@ -273,6 +294,16 @@ design/, tools/            Icon-Quellen und Icon-Skript
 - [x] Update: neue Version deployen → Toast erscheint → nach Neuladen aktiv, Daten unverändert
 - [x] Responsive: 320 px bis Vollbild ohne horizontales Scrollen; Testgrößen 375 px, 430 px, 1024×768, 1366×1024, Split View 1/3 (438 px), Quer 812×375; Auswahl und Scrollposition bleiben erhalten
 - [ ] Lighthouse: Accessibility ≥ 95, Best Practices ohne Fehler (in Chrome DevTools → Lighthouse prüfen)
+
+## Versionen
+
+Seit 1.3.0 tragen Feder (Linux), Feder4Mac und Feder4Web **dieselbe Versionsnummer für denselben Funktionsumfang**. Feder4Web ist deshalb von 1.1.0 direkt auf 1.3.0 gesprungen; eine 1.2.0 gibt es nicht. Die Mermaid-Diagramme aus Feder 1.2.0 hatte Feder4Web schon in 1.1.0. Alle Änderungen stehen im [CHANGELOG](CHANGELOG.md).
+
+## Roadmap
+
+Als Nächstes, im Gleichschritt mit Feder: aufgeräumter Code und formatiertes Markdown direkt im Editor (1.4.0), eine Gliederung sowie das Sichern und Wiederherstellen der ganzen Bibliothek (1.5.0), Rechtschreibprüfung ohne Code und Links sowie eigene Formatvorlagen für Word und ODT (1.6.0).
+
+Der ausführliche Plan, mit Stand, offenen Fragen und den Punkten aus Feder, die für eine Web-App nicht gelten, steht in der [ROADMAP.md](ROADMAP.md) (auf Englisch, wie bei Feder). Vorschläge gern als [Issue](https://github.com/netlusche/Feder4Web/issues).
 
 ## Lizenz
 

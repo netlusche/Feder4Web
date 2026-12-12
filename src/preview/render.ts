@@ -3,6 +3,7 @@ import footnote from 'markdown-it-footnote';
 import taskLists from 'markdown-it-task-lists';
 import DOMPurify from 'dompurify';
 import { t } from '../i18n';
+import { isMermaidInfo } from './diagrams';
 
 /**
  * Markdown → safe HTML, like Feder's preview: tables, task lists, strikethrough, autolinks
@@ -28,7 +29,7 @@ md.core.ruler.push('source_lines', (state) => {
 const defaultFence = md.renderer.rules.fence!;
 md.renderer.rules.fence = (tokens, idx, options, env, self) => {
   const token = tokens[idx];
-  if (token.info.trim().split(/\s+/)[0].toLowerCase() !== 'mermaid') return defaultFence(tokens, idx, options, env, self);
+  if (!isMermaidInfo(token.info)) return defaultFence(tokens, idx, options, env, self);
   const line = token.attrGet('data-line');
   return `<div class="mermaid-block" role="img" aria-label="${md.utils.escapeHtml(t('preview.diagram'))}"${line ? ` data-line="${line}"` : ''}><pre><code>${md.utils.escapeHtml(token.content)}</code></pre></div>\n`;
 };

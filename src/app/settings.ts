@@ -15,6 +15,10 @@ export interface Settings {
   statsMode: 'words' | 'chars' | 'minutes';
   currentDoc: string;
   welcomed: boolean;
+  goalEnabled: boolean;
+  goalWords: number;
+  goalMode: 'document' | 'session';
+  autoSaveFiles: boolean;
 }
 
 const defaults: Settings = {
@@ -29,6 +33,10 @@ const defaults: Settings = {
   statsMode: 'words',
   currentDoc: '',
   welcomed: false,
+  goalEnabled: false,
+  goalWords: 1000,
+  goalMode: 'document',
+  autoSaveFiles: true,
 };
 
 const PREFIX = 'feder4web:';

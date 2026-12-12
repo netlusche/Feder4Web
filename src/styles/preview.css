@@ -48,7 +48,8 @@
 .preview .mermaid-block svg { max-width: 100%; height: auto; }
 .preview .mermaid-block:not(.rendered):not(.failed) pre { opacity: .55; text-align: left; }
 .preview .mermaid-block.stale { opacity: .6; transition: opacity .2s; }
-.preview .mermaid-block.failed { text-align: left; }
+.preview .mermaid-block.failed:not(:has(.mermaid-last)) { text-align: left; }
+.preview .mermaid-last { opacity: .45; }
 .preview .mermaid-error { margin: 0 0 .4em; color: var(--pv-muted); font-size: .9em; font-style: italic; }
 .preview .image-placeholder { color: var(--pv-muted); font-style: italic; }
 @media print {

@@ -23,9 +23,11 @@ You can also switch both with the two buttons at the top right.
 | Heading 1 to 3 | {mod}1, {mod}2, {mod}3 |
 | Search | {mod}F |
 | Switch view | {mod}⌥P |
+| Diagram | {mod}⇧M |
 | Export | {mod}E |
+| Preferences | {mod}, |
 
-All important formatting is also available as **buttons at the bottom left**: text, structure (headings, lists, quote) and insert (link, image, table, code). On narrow screens some of them are behind **+**.
+All important formatting is also available as **buttons at the bottom left**: text, structure (headings, lists, quote) and insert (link, image, table, code, diagram). On narrow screens some of them are behind **+**.
 
 Lists continue automatically when you press Enter:
 
@@ -34,12 +36,21 @@ Lists continue automatically when you press Enter:
 
 ## Diagrams
 
-Code blocks in the `mermaid` language become diagrams, in the preview and in exports:
+Feder4Web draws **Mermaid** diagrams right in the preview. Write a code block with the language `mermaid`, or press the diagram button at the bottom left:
 
 ```mermaid
 flowchart LR
-  Idea --> Draft --> Text
+    A[Idea] --> B{Worth it?}
+    B -->|Yes| C[Write]
+    B -->|No| D[Coffee]
+    D --> B
 ```
+
+Flowcharts, sequence, Gantt and pie charts, mind maps and more all work, offline. Exports contain the finished diagrams, in Word and OpenDocument as images.
+
+## Preferences
+
+In **Preferences** in the menu ({mod},) you choose the language and switch on a **writing goal**: say 1,000 words, with a slim progress bar next to the statistics.
 
 ## Install as an app
 

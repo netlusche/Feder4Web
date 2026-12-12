@@ -12,10 +12,10 @@ import { createEditor } from './editor/setup';
 import { formatActions, type ActionId } from './editor/actions';
 import { count, position } from './editor/stats';
 import { renderMarkdown } from './preview/render';
-import { hydrateDiagrams, screenLook } from './preview/diagrams';
+import { hydrateDiagrams, screenLook, shownPictures } from './preview/diagrams';
 import { ScrollSync } from './preview/scrollsync';
 import { db, newDoc, docTitle, requestPersistence, type Doc } from './library/db';
-import { openFile, readDroppedFile, saveToFile, fileNameFor } from './library/files';
+import { openFile, readDroppedFile, saveToFile, fileNameFor, hasFileAccess, writeIfPermitted } from './library/files';
 import { exportHtml, exportPdf, exportMarkdown, exportDocx, exportOdt } from './export/export';
 import { registerServiceWorker } from './pwa/register';
 import { installPlatform, canPrompt, promptInstall } from './pwa/install';
@@ -35,6 +35,9 @@ const docList = $('doc-list');
 const titleEl = $('doc-title');
 const saveState = $('save-state');
 const statsEl = $<HTMLButtonElement>('stats');
+const goalEl = $('goal');
+const goalText = $('goal-text');
+const goalFill = $('goal-fill');
 const focusBtn = $<HTMLButtonElement>('focus-btn');
 const hemingwayBtn = $<HTMLButtonElement>('hemingway-btn');
 const formatBar = $('format-bar');
@@ -79,7 +82,7 @@ let previewTimer = 0;
 
 function renderPreview(): void {
   const text = view.state.doc.toString();
-  const previous = [...preview.querySelectorAll<HTMLElement>('.mermaid-block.rendered, .mermaid-block.stale')].map((b) => b.innerHTML);
+  const previous = shownPictures(preview);
   preview.innerHTML = text.trim() ? renderMarkdown(text) : `<p class="empty">${t('preview.empty')}</p>`;
   const resync = () => {
     sync.invalidate();
@@ -279,6 +282,7 @@ const ICONS: Record<ActionId, string> = {
   link: '<svg viewBox="0 0 20 20"><path d="M8.5 11.5a3 3 0 0 0 4.2 0l2.8-2.8a3 3 0 0 0-4.2-4.2l-1 1M11.5 8.5a3 3 0 0 0-4.2 0l-2.8 2.8a3 3 0 0 0 4.2 4.2l1-1"/></svg>',
   image: '<svg viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12" rx="2"/><circle cx="7" cy="8" r="1.4"/><path d="m3 15 4.5-4.5 3 3 2-2L17 15"/></svg>',
   table: '<svg viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="M2.5 8h15M2.5 12h15M8 4v12M13 4v12"/></svg>',
+  diagram: '<svg viewBox="0 0 20 20"><rect x="2.5" y="3" width="6" height="4.5" rx="1"/><rect x="11.5" y="12.5" width="6" height="4.5" rx="1"/><path d="M5.5 7.5v3.5a1.5 1.5 0 0 0 1.5 1.5h4.5"/><path d="m10 11 1.5 1.5L10 14"/></svg>',
   codeblock: '<svg viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M8 8 6 10l2 2M12 8l2 2-2 2"/></svg>',
 };
 
@@ -371,6 +375,36 @@ function renderStats(): void {
   span('st-words', t('stats.words', lastCounts.words, formatNumber(lastCounts.words)));
   span('st-chars', t('stats.chars', lastCounts.chars, formatNumber(lastCounts.chars)));
   span('st-minutes', t('stats.minutes', lastCounts.minutes));
+  renderGoal();
+}
+
+/* ================= Writing goal (as in Feder 1.3.0) ================= */
+
+/** Words in the text when it was opened, for "only words written in this session". */
+const sessionStart = new Map<string, number>();
+/** Texts that already showed the "goal reached" note in this session. */
+const goalNoted = new Set<string>();
+
+function renderGoal(): void {
+  const on = settings.get('goalEnabled') && !!current;
+  goalEl.hidden = !on;
+  $('bottombar').classList.toggle('has-goal', on); // the bars compact earlier to make room
+  if (!on || !current) return;
+  const goal = Math.max(1, settings.get('goalWords'));
+  const words = settings.get('goalMode') === 'session'
+    ? Math.max(0, lastCounts.words - (sessionStart.get(current.id) ?? lastCounts.words))
+    : lastCounts.words;
+  const ratio = Math.min(1, words / goal);
+  goalText.textContent = t('goal.label', formatNumber(words), formatNumber(goal));
+  goalText.dataset.short = t('goal.short', formatNumber(words), formatNumber(goal));
+  goalEl.title = goalText.textContent;
+  goalFill.style.width = `${ratio * 100}%`;
+  goalEl.dataset.level = ratio >= 1 ? 'done' : ratio >= 0.5 ? 'half' : 'low';
+  const key = `${current.id}|${goal}|${settings.get('goalMode')}`;
+  if (ratio >= 1 && !goalNoted.has(key)) {
+    goalNoted.add(key);
+    toast(t('goal.reached'), { id: 'goal' });
+  }
 }
 
 statsEl.addEventListener('click', () => {
@@ -418,6 +452,7 @@ async function flush(): Promise<void> {
   try {
     await db.put(doc);
     if (doc === current) setSaveState(t('doc.saved'));
+    scheduleFileSave(doc);
   } catch {
     dirty = true;
     setSaveState('');
@@ -425,6 +460,27 @@ async function flush(): Promise<void> {
   }
   updateTitle();
   renderLibrary();
+}
+
+/* Linked files are written two seconds after typing stops (Chromium, with permission). */
+let fileTimer = 0;
+let fileDoc: Doc | null = null;
+
+function scheduleFileSave(doc: Doc): void {
+  if (!settings.get('autoSaveFiles') || !doc.handle) return;
+  clearTimeout(fileTimer);
+  fileDoc = doc;
+  fileTimer = window.setTimeout(() => void saveLinkedFile(), 1400); // + 600 ms library debounce
+}
+
+async function saveLinkedFile(): Promise<void> {
+  clearTimeout(fileTimer);
+  const doc = fileDoc;
+  fileDoc = null;
+  if (!doc?.handle) return;
+  if (await writeIfPermitted(doc.handle, doc.content)) {
+    if (doc === current && !dirty) setSaveState(t('doc.autoSaved'));
+  }
 }
 
 function title(doc: Doc): string {
@@ -485,9 +541,11 @@ function renderLibrary(): void {
 async function switchTo(doc: Doc): Promise<void> {
   if (doc !== current) {
     await flush();
+    if (fileDoc) await saveLinkedFile();
     current = doc;
     settings.set('currentDoc', doc.id);
     editor.load(doc.content, doc.selection);
+    sessionStart.set(doc.id, count(doc.content).words);
     dirty = false;
     setSaveState('');
     renderPreview();
@@ -686,7 +744,7 @@ function showInstall(): void {
 
 /** The introduction text in the app language, shortcuts written for this device. */
 function welcomeText(): string {
-  return (lang() === 'de' ? welcomeDe : welcomeEn).replace(/\{mod\}([⇧⌥]*)(\w)/g, (_m, mods: string, key: string) =>
+  return (lang() === 'de' ? welcomeDe : welcomeEn).replace(/\{mod\}([⇧⌥]*)([\w,])/g, (_m, mods: string, key: string) =>
     shortcutLabel(`Mod${mods.includes('⌥') ? '-Alt' : ''}${mods.includes('⇧') ? '-Shift' : ''}-${key.toLowerCase()}`),
   );
 }
@@ -710,8 +768,118 @@ async function showWelcome(): Promise<void> {
   await switchTo(doc);
 }
 
+/* ================= Preferences (as in Feder 1.3.0) ================= */
+
+function showPreferences(): void {
+  const body = document.createElement('div');
+  body.className = 'prefs';
+  const section = (title: string) => {
+    const s = document.createElement('section');
+    const h = document.createElement('h3');
+    h.textContent = title;
+    s.append(h);
+    body.append(s);
+    return s;
+  };
+  const hint = (text: string) => {
+    const p = document.createElement('p');
+    p.className = 'muted';
+    p.textContent = text;
+    return p;
+  };
+  const switchRow = (label: string, checked: boolean, onChange: (on: boolean) => void) => {
+    const row = document.createElement('label');
+    row.className = 'pref-row pref-switch';
+    const text = document.createElement('span');
+    text.textContent = label;
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.setAttribute('role', 'switch');
+    input.checked = checked;
+    input.addEventListener('change', () => onChange(input.checked));
+    row.append(text, input);
+    return { row, input };
+  };
+
+  // Language
+  const lang = section(t('prefs.language'));
+  const select = document.createElement('select');
+  select.className = 'pref-select';
+  select.setAttribute('aria-label', t('prefs.language'));
+  for (const [value, label] of [['system', t('lang.system')], ['de', t('lang.de')], ['en', t('lang.en')]] as const) {
+    const o = document.createElement('option');
+    o.value = value;
+    o.textContent = label;
+    o.selected = settings.get('language') === value;
+    select.append(o);
+  }
+  select.addEventListener('change', () => {
+    setLanguage(select.value as 'system' | 'de' | 'en');
+    showPreferences(); // re-open in the new language
+  });
+  lang.append(select, hint(t('prefs.languageHint')));
+
+  // Writing goal
+  const goal = section(t('prefs.goal'));
+  const details = document.createElement('div');
+  details.className = 'pref-details';
+  const goalSwitch = switchRow(t('prefs.goalShow'), settings.get('goalEnabled'), (on) => {
+    settings.set('goalEnabled', on);
+    details.hidden = !on;
+    renderGoal();
+  });
+  details.hidden = !settings.get('goalEnabled');
+  const wordsRow = document.createElement('label');
+  wordsRow.className = 'pref-row';
+  const wordsLabel = document.createElement('span');
+  wordsLabel.textContent = t('prefs.goalWords');
+  const words = document.createElement('input');
+  words.type = 'number';
+  words.min = '10';
+  words.step = '50';
+  words.inputMode = 'numeric';
+  words.value = String(settings.get('goalWords'));
+  words.addEventListener('change', () => {
+    const n = Math.max(10, Math.round(Number(words.value) || 1000));
+    words.value = String(n);
+    settings.set('goalWords', n);
+    renderGoal();
+  });
+  wordsRow.append(wordsLabel, words);
+  const mode = document.createElement('fieldset');
+  mode.className = 'pref-radios';
+  const legend = document.createElement('legend');
+  legend.textContent = t('prefs.goalCount');
+  mode.append(legend);
+  for (const [value, label] of [['document', t('prefs.goalDocument')], ['session', t('prefs.goalSession')]] as const) {
+    const l = document.createElement('label');
+    const r = document.createElement('input');
+    r.type = 'radio';
+    r.name = 'goal-mode';
+    r.value = value;
+    r.checked = settings.get('goalMode') === value;
+    r.addEventListener('change', () => {
+      settings.set('goalMode', value);
+      renderGoal();
+    });
+    l.append(r, document.createTextNode(' ' + label));
+    mode.append(l);
+  }
+  details.append(wordsRow, mode, hint(t('prefs.goalSessionHint')));
+  goal.append(goalSwitch.row, details);
+
+  // Saving into linked files (Chromium only)
+  if (hasFileAccess) {
+    const save = section(t('prefs.saving'));
+    const s = switchRow(t('prefs.autoSaveFiles'), settings.get('autoSaveFiles'), (on) => settings.set('autoSaveFiles', on));
+    save.append(s.row, hint(t('prefs.autoSaveHint')));
+  }
+
+  openDialog(t('prefs.title'), body, [{ label: t('dialog.close'), primary: true }]);
+}
+
 function showAbout(): void {
-  openDialog(t('menu.about'), `<p>${escape(t('about.text', __APP_VERSION__))}</p><p><a href="https://github.com/netlusche/Feder4Web" target="_blank" rel="noopener">github.com/netlusche/Feder4Web</a></p>`, [
+  openDialog(t('menu.about'), `<p>${escape(t('about.text', __APP_VERSION__))}</p><p class="muted">${escape(t('about.libraries'))} <a href="https://github.com/mermaid-js/mermaid/blob/develop/LICENSE" target="_blank" rel="noopener">Mermaid License</a></p><p><a href="https://github.com/netlusche/Feder4Web" target="_blank" rel="noopener">github.com/netlusche/Feder4Web</a></p>`, [
     { label: t('dialog.close'), primary: true },
   ]);
 }
@@ -724,7 +892,6 @@ function find(): void {
 }
 
 menuBtn.addEventListener('click', () => {
-  const language = settings.get('language');
   const entries: MenuEntry[] = [
     { type: 'item', label: t('doc.new'), run: () => void createDoc() },
     { type: 'item', label: t('doc.open'), shortcut: shortcutLabel('Mod-o'), run: () => void openDocument() },
@@ -742,10 +909,7 @@ menuBtn.addEventListener('click', () => {
       ],
     },
     { type: 'separator' },
-    { type: 'heading', label: t('menu.language') },
-    { type: 'item', label: t('lang.system'), checked: language === 'system', run: () => setLanguage('system') },
-    { type: 'item', label: t('lang.de'), checked: language === 'de', run: () => setLanguage('de') },
-    { type: 'item', label: t('lang.en'), checked: language === 'en', run: () => setLanguage('en') },
+    { type: 'item', label: t('menu.preferences'), shortcut: shortcutLabel('Mod-,'), run: showPreferences },
     { type: 'separator' },
   ];
   if (!isStandalone()) entries.push({ type: 'item', label: t('menu.install'), run: showInstall });
@@ -758,7 +922,7 @@ menuBtn.addEventListener('click', () => {
 
 /* ================= Global shortcuts ================= */
 
-const KEY_CODES: Record<string, string[]> = { '=': ['Equal', 'NumpadAdd', 'BracketRight'], '-': ['Minus', 'NumpadSubtract', 'Slash'], '0': ['Digit0', 'Numpad0'] };
+const KEY_CODES: Record<string, string[]> = { '=': ['Equal', 'NumpadAdd', 'BracketRight'], '-': ['Minus', 'NumpadSubtract', 'Slash'], '0': ['Digit0', 'Numpad0'], ',': ['Comma'] };
 
 function matches(e: KeyboardEvent, spec: string): boolean {
   const parts = spec.split('-');
@@ -783,6 +947,7 @@ const globalKeys: [string, () => void][] = [
   ['Mod-=', () => setFontSize(settings.get('fontSize') + 1)],
   ['Mod--', () => setFontSize(settings.get('fontSize') - 1)],
   ['Mod-0', () => setFontSize(16)],
+  ['Mod-,', showPreferences],
 ];
 
 window.addEventListener('keydown', (e) => {
@@ -823,7 +988,7 @@ registerServiceWorker({
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') void flush();
 });
-window.addEventListener('pagehide', () => void flush());
+window.addEventListener('pagehide', () => void flush().then(() => saveLinkedFile()));
 
 /* ================= Start ================= */
 

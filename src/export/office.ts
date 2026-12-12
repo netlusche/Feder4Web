@@ -1,7 +1,7 @@
 import MarkdownIt from 'markdown-it';
 import footnote from 'markdown-it-footnote';
 import { t } from '../i18n';
-import type { Raster } from '../preview/diagrams';
+import { isMermaidInfo, type Raster } from '../preview/diagrams';
 
 /**
  * Markdown → a small document model, the common source for the Word (.docx) and
@@ -149,7 +149,7 @@ function parseBlocks(tokens: Token[], i: number, stop: string | null, doc: Offic
         continue;
       }
       case 'fence':
-        if (tok.info.trim().split(/\s+/)[0].toLowerCase() === 'mermaid') {
+        if (isMermaidInfo(tok.info)) {
           blocks.push({ type: 'diagram', code: tok.content.replace(/\n$/, '') });
           break;
         }

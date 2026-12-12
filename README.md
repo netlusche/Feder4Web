@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 1.1.0" src="https://img.shields.io/badge/Version-1.1.0-2ec27e">
+  <img alt="Version 1.3.0" src="https://img.shields.io/badge/Version-1.3.0-2ec27e">
   <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-3584e4">
   <img alt="Progressive Web App" src="https://img.shields.io/badge/PWA-offline%20%7C%20installable-5a0fc8">
   <img alt="Responsive" src="https://img.shields.io/badge/Responsive-320%20px%20to%20full%20screen-555">
@@ -45,6 +45,8 @@ Feder4Web is the web version of [Feder](https://github.com/netlusche/Feder) (Lin
 - [Project structure](#project-structure)
 - [Known limitations](#known-limitations)
 - [Checklist](#checklist)
+- [Versions](#versions)
+- [Roadmap](#roadmap)
 - [License](#license)
 
 ## Features
@@ -59,7 +61,7 @@ Feder4Web is the web version of [Feder](https://github.com/netlusche/Feder) (Lin
 At the bottom left, in three groups, every button shows its shortcut as a tooltip:
 - **Text:** bold, italic, strikethrough, inline code
 - **Structure:** heading 1 to 3, bulleted list, numbered list, task list, quote
-- **Insert:** link, image, table, code block
+- **Insert:** link, image, table, code block, Mermaid diagram
 
 When space runs out, groups move behind the **+** button. Lists and quotes apply to all selected lines and are removed by tapping again.
 
@@ -80,7 +82,18 @@ Deleting, cutting, overwriting a selection, moving text by drag and drop and und
 ### 📚 Library
 All texts are saved automatically and appear in the library: a sidebar on wide screens, a slide-in panel on medium ones, a page of its own on the iPhone. Open Markdown files or drop them onto the window.
 
-In Chrome and Edge an opened file stays linked to its text: **Save as Markdown File** writes straight back to the same file. Safari and iOS download the file instead.
+In Chrome and Edge an opened file stays linked to its text: **Save as Markdown File** writes straight back to the same file. After that Feder4Web also saves it **automatically**, two seconds after you stop typing (can be switched off in Preferences). Safari and iOS download the file instead.
+
+On the next start Feder4Web reopens the text you last worked on, with the cursor in the same place.
+
+### ⚙️ Preferences and writing goal
+**Preferences** in the menu (⌘, or Ctrl+,): language, writing goal and auto-saving linked files.
+
+The **writing goal** is off by default:
+- A goal in words, 1,000 unless you set another
+- Shown as **“420 / 1,000 words”** with a slim progress bar next to the statistics: muted red, yellow from 50 %, green when the goal is reached
+- Counts the **whole document** or only what you wrote **in this session** (since the text was opened, never below zero)
+- A short note when you reach the goal, that's all
 
 ### 📤 Export
 - **PDF:** A4 with 20 mm margins, looks like the preview, via the print dialog (“Save as PDF”)
@@ -98,12 +111,14 @@ flowchart LR
 ```
 ````
 
-- The preview draws them live, matching light and dark mode. Errors in the diagram code show up as a calm note in place.
+- The **diagram button** (⇧⌘M or Ctrl+Shift+M) inserts a small example, or turns the selected text into a diagram block. pandoc's ```` ```{.mermaid} ```` works too.
+- The preview draws them live, matching light and dark mode, pie charts in the GNOME palette.
+- **Calm while typing:** while a diagram is incomplete, the last working version stays visible, faded, with Mermaid's error message below.
 - **PDF and HTML** contain the diagrams as vector graphics, **Word and OpenDocument** as pictures.
 - Mermaid is loaded only when a text contains diagrams, and works offline. Diagram code cannot run scripts.
 
 ### 🌍 Two languages
-English and German, following the system language, switchable in the menu. The switch takes effect at once, without reloading.
+English and German, following the system language, switchable in **Preferences**. The switch takes effect at once, without reloading.
 
 ### 👋 Introduction
 On first start Feder4Web opens the introduction as a text in the library, like Feder and Feder4Mac. **⋯ → Show Introduction** brings it back at any time; if you edited or deleted it, you get a fresh copy.
@@ -121,6 +136,8 @@ On first start Feder4Web opens the introduction as a text in the library, like F
 | <img src="docs/screenshots/en/editor-dark.png" alt="Dark mode" width="420"> | <img src="docs/screenshots/en/focus-dark.png" alt="Focus mode" width="420"> |
 | **iPad landscape** | **iPhone: editor and preview** |
 | <img src="docs/screenshots/en/ipad-landscape.png" alt="iPad landscape" width="420"> | <img src="docs/screenshots/en/iphone-editor.png" alt="iPhone editor" width="140"> <img src="docs/screenshots/en/iphone-preview.png" alt="iPhone preview" width="140"> |
+| **Mermaid diagrams** | **Diagrams in dark mode** |
+| <img src="docs/screenshots/en/diagrams-light.png" alt="Flowchart and pie chart in the preview" width="420"> | <img src="docs/screenshots/en/diagrams-dark.png" alt="Diagrams in dark mode" width="420"> |
 
 ## Install as an app
 
@@ -140,7 +157,7 @@ Feder4Web also shows these steps itself, matched to your device: menu at the top
 
 Feder4Web needs no server code, only static files and **HTTPS**. All paths are relative, so the same build runs unchanged in any sub-directory, for example `example.com/feder4web/`, or at a domain root.
 
-1. Download `Feder4Web-1.1.0.zip` from the [releases page](https://github.com/netlusche/Feder4Web/releases) and unzip it. You get a folder `feder4web`.
+1. Download `Feder4Web-1.3.0.zip` from the [releases page](https://github.com/netlusche/Feder4Web/releases) and unzip it. You get a folder `feder4web`.
 2. Upload this folder by SFTP/FTP to your web space, e.g. to `htdocs/feder4web/`. Any name and location will do. Include the `.htaccess`: it is a hidden file (⇧⌘. shows it in the Finder; in your FTP client you may need to turn on “show hidden files”).
 3. Open `https://example.com/feder4web/`. Done.
 
@@ -197,7 +214,7 @@ Split view needs at least 700 px for editor and preview. With less room Feder4We
 | Bulleted / numbered / task list | ⇧⌘L / ⇧⌘N / ⇧⌘O |
 | Quote | ⌘' |
 | Link / image / table | ⌘K / ⇧⌘I / ⇧⌘T |
-| Code block | ⌥⌘C |
+| Code block / Mermaid diagram | ⌥⌘C / ⇧⌘M |
 | Switch view | ⌥⌘P |
 | Focus mode | ⌘D |
 | Hemingway mode | ⇧⌘H |
@@ -205,8 +222,9 @@ Split view needs at least 700 px for editor and preview. With less room Feder4We
 | Open file / save as file | ⌘O / ⌘S |
 | Find | ⌘F |
 | Larger / smaller / normal font | ⌘+ / ⌘− / ⌘0 |
+| Preferences | ⌘, |
 
-In a browser tab some shortcuts are taken by the browser (e.g. ⌘1–3, ⇧⌘N, ⇧⌘T in Chrome). In the installed app most of them are free. Every function is also available from the bar or the menu, including on an iPhone without a keyboard.
+In a browser tab some shortcuts are taken by the browser (e.g. ⌘1–3, ⇧⌘N, ⇧⌘T and ⇧⌘M in Chrome). In the installed app most of them are free. Every function is also available from the bar or the menu, including on an iPhone without a keyboard.
 
 ## Your data
 
@@ -223,11 +241,14 @@ The three apps share no code, but these contents:
 | Content | Feder (Linux) | Feder4Mac | Feder4Web | Status |
 |---|---|---|---|---|
 | Preview style | `data/preview.css` | `Resources/preview.css` | `src/styles/preview.css` | same values, scoped to `.preview`, link colour slightly darker for contrast |
-| Introduction | `data/welcome.*.md` | `Resources/welcome.*.md` | `src/content/welcome.*.md` | adopted, plus library, offline and installation |
+| Introduction | `data/welcome.*.md` | `Resources/welcome.*.md` | `src/content/welcome.*.md` | adopted, diagram section word for word as in Feder; plus library, offline, preferences and installation |
 | App icon | `io.github.netlusche.Feder.svg` | `design/AppIcon.svg` | `design/icon.svg`, `icon-maskable.svg` | same motif, plus a maskable variant |
 | Terms | `po/de.po` | `Localizable.xcstrings` | `src/i18n/de.ts` | adopted, web texts added |
 | Shortcuts | Ctrl | ⌘ | ⌘ or Ctrl | as in Feder4Mac |
-| Mermaid diagrams | – | – | `src/preview/diagrams.ts` | Feder4Web only; Feder and Feder4Mac show the code |
+| Mermaid | `data/mermaid/` | `Resources/mermaid.min.js` | npm package `mermaid` | the same version (12.4.1), same pie colors |
+| Version number | 1.3.0 | 1.3.0 | 1.3.0 | same number, same features (see [Versions](#versions)) |
+| Open Recent | main menu | macOS | library | Feder4Web has the library instead of the list |
+| Auto-save | into the file | macOS | always into the library, also into linked files (Chrome/Edge) | |
 
 ## Project structure
 
@@ -253,13 +274,13 @@ design/, tools/            icon sources and icon script
 **Export**
 - **Word and OpenDocument without pandoc:** Feder4Web writes the files itself, leaner than pandoc in Feder and Feder4Mac. Code blocks have no syntax colours, HTML inside Markdown is left out, there are no formulas. Feder4Web does not insert a table of contents; thanks to real heading styles, Word or LibreOffice can add one in a click. Fonts: Calibri and Consolas (LibreOffice substitutes metric-compatible fonts if needed).
 - **Images:** images with a relative path (`![](image.png)`) and images from the internet appear only as their alt text in the preview, PDF, Word and OpenDocument. A web app has no access to the file's folder, and Feder4Web deliberately does not load images from the internet. Embedded `data:` images are shown in the preview.
-- **Diagrams in Word and OpenDocument** are pictures (PNG), not editable graphics. A few diagram types, such as *User Journey*, cannot be turned into a picture in the browser; they appear there as Mermaid code. The preview, PDF and HTML show all types. Feder and Feder4Mac show Mermaid blocks as plain code.
+- **Diagrams in Word and OpenDocument** are pictures (PNG), not editable graphics. A few diagram types, such as *User Journey*, cannot be turned into a picture in the browser; they appear there as Mermaid code. The preview, PDF and HTML show all types.
 - **Storage:** for diagrams Feder4Web downloads about 2 MB (compressed) once on first start, so they also work offline.
 - **PDF** is made through the browser's print dialog. Turn off the browser's headers and footers (date, address) there under “More settings”.
 - **iPhone and iPad:** exported files open via the share sheet or go to the Files app, not to a downloads folder.
 
 **Files and data**
-- **Writing back to an opened file** only works in Chrome and Edge. Safari and iOS download a copy.
+- **Writing back to an opened file** only works in Chrome and Edge. Safari and iOS download a copy. **Auto-saving into the file** needs the browser's write permission; after the browser restarts it asks again only when you press ⌘S once. Until then Feder4Web saves to the library only.
 - The library is **per browser and device**; there is no sync. Two Feder4Web copies on the same domain share one library.
 - Safari deletes the data of non-installed web apps after about **7 days without a visit**. Installed apps are exempt.
 
@@ -273,6 +294,16 @@ design/, tools/            icon sources and icon script
 - [x] Update: deploy a new version → toast appears → active after reload, data unchanged
 - [x] Responsive: 320 px to full screen without horizontal scrolling; sizes 375 px, 430 px, 1024×768, 1366×1024, Split View 1/3 (438 px), landscape 812×375; selection and scroll position kept
 - [ ] Lighthouse: Accessibility ≥ 95, Best Practices without errors (check in Chrome DevTools → Lighthouse)
+
+## Versions
+
+Since 1.3.0, Feder (Linux), Feder4Mac and Feder4Web carry **the same version number for the same features**. That is why Feder4Web jumped from 1.1.0 straight to 1.3.0; there is no 1.2.0. Feder4Web already had the Mermaid diagrams of Feder 1.2.0 in 1.1.0. All changes are in the [CHANGELOG](CHANGELOG.md).
+
+## Roadmap
+
+Coming next, in step with Feder: tidier code and formatted Markdown right in the editor (1.4.0), an outline and backing up and restoring the whole library (1.5.0), spell checking that skips code and links, and your own styles for Word and ODT (1.6.0).
+
+The detailed plan, with status, open questions and the points from Feder that do not apply to a web app, is in [ROADMAP.md](ROADMAP.md). Suggestions are welcome as an [issue](https://github.com/netlusche/Feder4Web/issues).
 
 ## License
 

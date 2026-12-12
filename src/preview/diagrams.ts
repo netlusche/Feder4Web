@@ -17,6 +17,15 @@ let queue: Promise<unknown> = Promise.resolve();
 let counter = 0;
 const cache = new Map<string, string>();
 
+/** ```mermaid, and pandoc's ```{.mermaid} (as in Feder). */
+export function isMermaidInfo(info: string): boolean {
+  const s = info.trim();
+  return /^mermaid(\s|$)/i.test(s) || /^\{[^}]*\.mermaid(\s|\}|$)/i.test(s);
+}
+
+/** Pie charts in the GNOME palette, as in Feder. */
+const PIE = ['#3584e4', '#33d17a', '#f6d32d', '#ff7800', '#e01b24', '#9141ac', '#986a44', '#77767b', '#62a0ea', '#57e389', '#f8e45c', '#ffa348'];
+
 const FONT = 'system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
 
 function load(): Promise<Mermaid> {
@@ -34,6 +43,7 @@ function configure(mermaid: Mermaid, look: Look): void {
     fontFamily: look === 'raster' ? 'Helvetica, Arial, sans-serif' : FONT,
     // Pictures for Word/ODT are drawn on a canvas, which cannot draw HTML inside SVG.
     htmlLabels: look !== 'raster',
+    themeVariables: Object.fromEntries(PIE.map((color, i) => [`pie${i + 1}`, color])),
   });
   currentLook = look;
 }
@@ -75,19 +85,40 @@ function fill(block: HTMLElement, svg: string): void {
   block.removeAttribute('aria-busy');
 }
 
-function fail(block: HTMLElement, code: string, e: unknown): void {
+/**
+ * A diagram with an error: as in Feder, the last working version stays visible (faded) with
+ * Mermaid's message below. Without one, the code is shown instead.
+ */
+function fail(block: HTMLElement, code: string, e: unknown, last?: string): void {
   block.classList.add('failed');
   block.classList.remove('stale');
   block.removeAttribute('aria-busy');
   block.innerHTML = '';
+  if (last) {
+    const keep = document.createElement('div');
+    keep.className = 'mermaid-last';
+    keep.innerHTML = last;
+    block.append(keep);
+  } else {
+    const pre = document.createElement('pre');
+    const c = document.createElement('code');
+    c.textContent = code;
+    pre.append(c);
+    block.append(pre);
+  }
   const note = document.createElement('p');
   note.className = 'mermaid-error';
   note.textContent = t('preview.diagramError', errorText(e));
-  const pre = document.createElement('pre');
-  const c = document.createElement('code');
-  c.textContent = code;
-  pre.append(c);
-  block.append(note, pre);
+  block.append(note);
+}
+
+/** The pictures currently shown, in order, to bridge the next re-render (no flicker). */
+export function shownPictures(root: HTMLElement): string[] {
+  return [...root.querySelectorAll<HTMLElement>('.mermaid-block')].map((b) => {
+    if (b.classList.contains('failed')) return b.querySelector('.mermaid-last')?.innerHTML ?? '';
+    if (b.classList.contains('rendered') || b.classList.contains('stale')) return b.innerHTML;
+    return '';
+  });
 }
 
 /**
@@ -99,7 +130,8 @@ export async function hydrateDiagrams(root: HTMLElement, look: Look, onChange?: 
   if (!blocks.length) return;
   const pending: Promise<void>[] = [];
   blocks.forEach((block, index) => {
-    const code = block.querySelector('code')?.textContent ?? '';
+    const code = block.dataset.code ?? block.querySelector('code')?.textContent ?? '';
+    block.dataset.code = code;
     const hit = cachedDiagram(code, look);
     if (hit) {
       fill(block, hit);
@@ -116,7 +148,7 @@ export async function hydrateDiagrams(root: HTMLElement, look: Look, onChange?: 
         (svg) => {
           if (block.isConnected || !root.isConnected) fill(block, svg);
         },
-        (e) => fail(block, code, e),
+        (e) => fail(block, code, e, previous[index]),
       ),
     );
   });

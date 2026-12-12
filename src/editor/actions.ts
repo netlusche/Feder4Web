@@ -222,10 +222,29 @@ export function insertCodeBlock(view: EditorView): boolean {
   return insertBlock(view, '```\n\n```', [4, 4]);
 }
 
+/** A Mermaid diagram: an example flowchart, or the selected lines as a diagram block (as in Feder). */
+export function insertDiagram(view: EditorView): boolean {
+  const { state } = view;
+  const range = state.selection.main;
+  if (!range.empty) {
+    const from = state.doc.lineAt(range.from).from;
+    const to = state.doc.lineAt(range.to).to;
+    const text = state.sliceDoc(from, to);
+    view.dispatch({
+      changes: { from, to, insert: '```mermaid\n' + text + '\n```' },
+      selection: EditorSelection.cursor(from + 11),
+      ...FORMAT,
+    });
+    return done(view);
+  }
+  const example = '```mermaid\n' + t('ph.diagram') + '\n```';
+  return insertBlock(view, example, [11, 11]);
+}
+
 export type ActionId =
   | 'bold' | 'italic' | 'strike' | 'code'
   | 'h1' | 'h2' | 'h3' | 'bullet' | 'numbered' | 'task' | 'quote'
-  | 'link' | 'image' | 'table' | 'codeblock';
+  | 'link' | 'image' | 'table' | 'codeblock' | 'diagram';
 
 export interface FormatAction {
   id: ActionId;
@@ -251,4 +270,5 @@ export const formatActions: FormatAction[] = [
   { id: 'image', key: 'Mod-Shift-i', group: 'insert', run: insertImage },
   { id: 'table', key: 'Mod-Shift-t', group: 'insert', run: insertTable },
   { id: 'codeblock', key: 'Mod-Alt-c', group: 'insert', run: insertCodeBlock },
+  { id: 'diagram', key: 'Mod-Shift-m', group: 'insert', run: insertDiagram },
 ];

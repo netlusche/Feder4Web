@@ -93,3 +93,20 @@ export function fileNameFor(title: string, ext: string): string {
   const clean = title.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
   return `${clean || 'Feder4Web'}.${ext}`;
 }
+
+/**
+ * Auto-save into a linked file, only if the browser already allows writing to it in this
+ * session (no permission prompt appears). Resolves false if it could not write.
+ */
+export async function writeIfPermitted(handle: FileSystemFileHandle, text: string): Promise<boolean> {
+  const h = handle as PermissionHandle;
+  try {
+    if (!h.queryPermission || (await h.queryPermission({ mode: 'readwrite' })) !== 'granted') return false;
+    const writable = await h.createWritable();
+    await writable.write(text);
+    await writable.close();
+    return true;
+  } catch {
+    return false;
+  }
+}

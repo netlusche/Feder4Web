@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.3.0 – 2026-12-12
+
+Feder4Web hat jetzt den Funktionsumfang von Feder 1.3.0 (Linux) und Feder4Mac 1.3.0. Ab dieser Version tragen alle drei Apps dieselbe Versionsnummer für denselben Funktionsumfang, deshalb der Sprung von 1.1.0; eine 1.2.0 gibt es nicht.
+
+### Neu
+- **Einstellungen** im Menü (⌘, bzw. Strg+,): Sprache, Schreibziel und automatisches Sichern verknüpfter Dateien. Die Sprache ist aus dem Menü hierher umgezogen, wie in Feder.
+- **Schreibziel** (standardmäßig aus): ein Wortziel, 1.000, wenn nichts anderes eingestellt ist, angezeigt als „420 / 1.000 Wörter“ mit schmalem Fortschrittsbalken neben der Statistik: gedecktes Rot, ab 50 % Gelb, Grün bei erreichtem Ziel. Gezählt wird das ganze Dokument oder nur, was in dieser Sitzung geschrieben wurde. Einmalig ein kurzer Hinweis beim Erreichen.
+- **Automatisch in verknüpfte Dateien sichern** (Chrome und Edge, standardmäßig an): Texte, die mit einer Datei verknüpft sind, werden zwei Sekunden nach dem Tippen auch in die Datei geschrieben, sofern der Browser das Schreiben in dieser Sitzung erlaubt hat. Die Statuszeile zeigt kurz „Automatisch gesichert“.
+- **Diagramm-Knopf** in der Einfügen-Gruppe und ⇧⌘M bzw. Strg+Umschalt+M: fügt ein Beispiel-Flussdiagramm in der Sprache der Oberfläche ein oder macht aus der Auswahl einen Diagrammblock (aus Feder 1.2.0).
+- Die pandoc-Schreibweise ```` ```{.mermaid} ```` wird ebenfalls als Diagramm gezeichnet, in Vorschau und Export.
+- Mermaid-Lizenz und die enthaltenen Bibliotheken im Dialog **Über Feder4Web**.
+- [ROADMAP.md](ROADMAP.md) mit den nächsten Versionen, abgeglichen mit der Roadmap von Feder, und Abschnitte **Versionen** und **Roadmap** in den READMEs.
+
+### Geändert
+- Ist ein Diagramm fehlerhaft, bleibt wie in Feder die letzte funktionierende Fassung verblasst stehen, darunter die Fehlermeldung von Mermaid.
+- Kreisdiagramme verwenden die GNOME-Farbpalette, wie Feder und Feder4Mac.
+- Der Diagramm-Abschnitt der Einführung ist jetzt derselbe wie in Feder; die Einführung erwähnt die Einstellungen.
+- Mit eingeschaltetem Schreibziel werden Formatierungsleiste und Statistik früher kompakt, damit nichts überlappt.
+
 ## 1.1.0 – 2026-12-06
 
 - Mermaid-Diagramme: Codeblöcke mit der Sprache `mermaid` werden in der Vorschau zu Diagrammen (hell und dunkel), im PDF- und HTML-Export als Vektorgrafik, in Word und OpenDocument als Bild. Fehler im Diagrammcode erscheinen als Hinweis. Mermaid wird nur bei Bedarf geladen und ist offline verfügbar (neue Abhängigkeit: mermaid).

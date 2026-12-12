@@ -23,9 +23,11 @@ Beide schaltest du auch mit den zwei Knöpfen oben rechts ein und aus.
 | Überschrift 1 bis 3 | {mod}1, {mod}2, {mod}3 |
 | Suchen | {mod}F |
 | Ansicht wechseln | {mod}⌥P |
+| Diagramm | {mod}⇧M |
 | Exportieren | {mod}E |
+| Einstellungen | {mod}, |
 
-Alle wichtigen Formatierungen findest du auch als **Knöpfe unten links**: Text, Struktur (Überschriften, Listen, Zitat) und Einfügen (Link, Bild, Tabelle, Code). Auf schmalen Bildschirmen stecken einige davon hinter **+**.
+Alle wichtigen Formatierungen findest du auch als **Knöpfe unten links**: Text, Struktur (Überschriften, Listen, Zitat) und Einfügen (Link, Bild, Tabelle, Code, Diagramm). Auf schmalen Bildschirmen stecken einige davon hinter **+**.
 
 Listen setzen sich beim Drücken von Enter automatisch fort:
 
@@ -34,12 +36,21 @@ Listen setzen sich beim Drücken von Enter automatisch fort:
 
 ## Diagramme
 
-Codeblöcke mit der Sprache `mermaid` werden zu Diagrammen, in der Vorschau und im Export:
+Feder4Web zeichnet **Mermaid**-Diagramme direkt in der Vorschau. Schreib einen Codeblock mit der Sprache `mermaid` oder drück unten links den Diagramm-Knopf:
 
 ```mermaid
 flowchart LR
-  Idee --> Entwurf --> Text
+    A[Idee] --> B{Lohnt sich?}
+    B -->|Ja| C[Schreiben]
+    B -->|Nein| D[Kaffee]
+    D --> B
 ```
+
+Fluss-, Sequenz-, Gantt- und Tortendiagramme, Mindmaps und mehr funktionieren, auch offline. Exporte enthalten die fertigen Diagramme, in Word und OpenDocument als Bilder.
+
+## Einstellungen
+
+Unter **Einstellungen** im Menü ({mod},) wählst du die Sprache und schaltest ein **Schreibziel** ein: zum Beispiel 1.000 Wörter, mit einem schmalen Fortschrittsbalken neben der Statistik.
 
 ## Als App installieren
 
